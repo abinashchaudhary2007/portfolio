@@ -11,6 +11,29 @@ import { getSkillIconSVG } from './techIcons.js';
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
 // ==========================================================================
+// SHARED MOTION SETTINGS (SINGLE SOURCE OF TRUTH)
+// ==========================================================================
+export const MOTION = {
+  duration: {
+    fast: 0.15,   // 150ms
+    base: 0.3,    // 300ms
+    slow: 0.6,    // 600ms
+    reveal: 0.8,  // 800ms
+  },
+  ease: {
+    out: 'power3.out',     // matches cubic-bezier(0.22, 1, 0.36, 1)
+    inOut: 'power2.inOut', // matches cubic-bezier(0.65, 0, 0.35, 1)
+    expo: 'expo.out',
+  },
+  stagger: {
+    letter: 0.03,
+    word: 0.06,
+    chip: 0.025,
+    card: 0.08,
+  },
+};
+
+// ==========================================================================
 // ENVIRONMENT & MOTION FLAGS
 // ==========================================================================
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -118,6 +141,9 @@ syncThemeButton();
 themeToggle?.addEventListener('click', () => {
   const current = html.getAttribute('data-theme') || 'dark';
   const next = current === 'dark' ? 'light' : 'dark';
+  themeToggle.classList.remove('is-switching');
+  void themeToggle.offsetWidth;
+  themeToggle.classList.add('is-switching');
   html.setAttribute('data-theme', next);
   try {
     localStorage.setItem('theme', next);
@@ -242,7 +268,7 @@ function initNavbar() {
     }
 
     if (navbar) {
-      navbar.classList.toggle('is-scrolled', y > 40);
+      navbar.classList.toggle('is-scrolled', y > 100);
       const heroBottom = (hero?.offsetHeight || 720) - 80;
       const isMenuOpen = body.classList.contains('menu-open');
       if (!isMenuOpen && y > heroBottom && y > lastY + 8) {
@@ -350,16 +376,17 @@ function startRoleRotator() {
     const nextRole = ROLE_LABELS[index];
 
     gsap.to(el, {
-      yPercent: -110,
+      yPercent: -65,
       opacity: 0,
-      duration: 0.36,
-      ease: 'power3.in',
+      filter: 'blur(6px)',
+      duration: 0.28,
+      ease: MOTION.ease.inOut,
       onComplete: () => {
         el.textContent = nextRole;
         gsap.fromTo(
           el,
-          { yPercent: 110, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.52, ease: 'expo.out' }
+          { yPercent: 65, opacity: 0, filter: 'blur(6px)' },
+          { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.44, ease: MOTION.ease.out, clearProps: 'filter' }
         );
       },
     });
@@ -369,9 +396,10 @@ function startRoleRotator() {
 function initMagneticButtons() {
   if (!isFinePointer || prefersReducedMotion) return;
 
+  // Hero pill buttons: max ±8px pull + cursor-origin fill sweep
   document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-    const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
-    const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+    const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: MOTION.ease.out });
+    const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: MOTION.ease.out });
 
     const onMove = (e) => {
       const rect = btn.getBoundingClientRect();
@@ -380,8 +408,8 @@ function initMagneticButtons() {
       btn.style.setProperty('--fill-x', `${relX}px`);
       btn.style.setProperty('--fill-y', `${relY}px`);
 
-      const moveX = ((relX / rect.width) - 0.5) * 16; // max ±8px
-      const moveY = ((relY / rect.height) - 0.5) * 12; // max ±6px
+      const moveX = ((relX / rect.width) - 0.5) * 16;
+      const moveY = ((relY / rect.height) - 0.5) * 12;
       xTo(Math.max(-8, Math.min(8, moveX)));
       yTo(Math.max(-8, Math.min(8, moveY)));
     };
@@ -397,6 +425,59 @@ function initMagneticButtons() {
       btn.removeEventListener('pointermove', onMove);
       btn.removeEventListener('pointerleave', onLeave);
     });
+  });
+
+  // Social pills: gentler magnetic pull (max ±6px)
+  document.querySelectorAll('.social-pill').forEach((pill) => {
+    const xTo = gsap.quickTo(pill, 'x', { duration: 0.3, ease: MOTION.ease.out });
+    const yTo = gsap.quickTo(pill, 'y', { duration: 0.3, ease: MOTION.ease.out });
+    const onMove = (e) => {
+      const rect = pill.getBoundingClientRect();
+      const mx = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+      const my = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+      xTo(Math.max(-6, Math.min(6, mx)));
+      yTo(Math.max(-6, Math.min(6, my)));
+    };
+    const onLeave = () => { xTo(0); yTo(0); };
+    pill.addEventListener('pointermove', onMove);
+    pill.addEventListener('pointerleave', onLeave);
+    cleanupListeners.push(() => {
+      pill.removeEventListener('pointermove', onMove);
+      pill.removeEventListener('pointerleave', onLeave);
+    });
+  });
+}
+
+function initCustomCursor() {
+  if (!isFinePointer || prefersReducedMotion) return;
+
+  const dot = document.createElement('div');
+  dot.className = 'cursor-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(dot);
+
+  const xTo = gsap.quickTo(dot, 'left', { duration: 0.14, ease: 'power3.out' });
+  const yTo = gsap.quickTo(dot, 'top', { duration: 0.14, ease: 'power3.out' });
+
+  const onMove = (e) => {
+    dot.classList.add('is-visible');
+    xTo(e.clientX);
+    yTo(e.clientY);
+  };
+  const onLeave = () => dot.classList.remove('is-visible');
+  const onOver = (e) => {
+    const interactive = e.target.closest('a, button, input, textarea, [role="tab"]');
+    dot.classList.toggle('is-hovering', Boolean(interactive));
+  };
+
+  window.addEventListener('pointermove', onMove, { passive: true });
+  document.addEventListener('pointerleave', onLeave);
+  document.addEventListener('pointerover', onOver, { passive: true });
+  cleanupListeners.push(() => {
+    window.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerleave', onLeave);
+    document.removeEventListener('pointerover', onOver);
+    dot.remove();
   });
 }
 
@@ -542,168 +623,123 @@ function playHeroIntro() {
   }
 
   const tl = gsap.timeline({
-    defaults: { ease: 'expo.out' },
+    defaults: { ease: MOTION.ease.out },
     onComplete: () => {
-      // Remove will-change / clear leftover filters safely
       gsap.set([bgWord, portrait], { clearProps: 'filter' });
       initHeroParallaxAndScrub();
       startRoleRotator();
     },
   });
 
-  // 0.00 Navbar
+  // Total hero intro under 1.2s
   if (nav) {
-    tl.fromTo(nav, { yPercent: -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8 }, 0.0);
+    tl.fromTo(nav, { yPercent: -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5 }, 0.0);
   }
-
-  // 0.10 Radial glow
   if (glow) {
-    tl.fromTo(glow, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6 }, 0.1);
+    tl.fromTo(glow, { scale: 0.78, opacity: 0 }, { scale: 1.04, opacity: 1, duration: 0.6 }, 0.05)
+      .to(glow, { scale: 1, duration: 0.45, ease: MOTION.ease.inOut }, 0.65);
   }
-
-  // 0.20 "PORTFOLIO" SplitText tracking-in from center
   if (bgWord) {
-    const wordSplit = SplitText.create(bgWord, { type: 'chars', aria: 'none' });
-    gsap.set(bgWord, { opacity: 1 });
+    tl.fromTo(bgWord, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.75 }, 0.08);
+  }
+  if (portrait) {
     tl.fromTo(
-      wordSplit.chars,
-      { opacity: 0, filter: 'blur(8px)', scale: 1.08, x: (i, _, arr) => (i - arr.length / 2) * 18 },
+      portrait,
+      { scale: 0.9, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.75 },
+      0.1
+    );
+  }
+  if (hiLine) {
+    tl.fromTo(hiLine, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45 }, 0.12);
+  }
+  if (nameAccent) {
+    const nameSplit = SplitText.create(nameAccent, { type: 'chars', aria: 'auto' });
+    gsap.set(nameAccent, { opacity: 1 });
+    tl.fromTo(
+      nameSplit.chars,
+      { clipPath: 'inset(100% 0% 0% 0%)', yPercent: 35, opacity: 0 },
       {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        yPercent: 0,
         opacity: 1,
-        filter: 'blur(0px)',
-        scale: 1,
-        x: 0,
-        duration: 1.35,
-        stagger: { each: 0.04, from: 'center' },
-        ease: 'expo.out',
-        clearProps: 'filter',
+        duration: 0.58,
+        stagger: MOTION.stagger.letter,
+        clearProps: 'clipPath',
+        onComplete: () => {
+          nameSplit.revert();
+          nameAccent.classList.add('is-sheening');
+          setTimeout(() => nameAccent.classList.remove('is-sheening'), 1100);
+        },
       },
       0.2
     );
   }
 
-  // 0.35 Portrait rises
-  if (portrait) {
-    tl.fromTo(
-      portrait,
-      { y: 80, scale: 1.08, filter: 'blur(12px)', opacity: 0 },
-      { y: 0, scale: 1, filter: 'blur(0px)', opacity: 1, duration: 1.4, clearProps: 'filter' },
-      0.35
-    );
-  }
-
-  // 0.60 "Hi I'm" words reveal upward from mask
-  if (hiLine) {
-    const hiSplit = SplitText.create(hiLine, { type: 'words', aria: 'auto' });
-    gsap.set(hiLine, { opacity: 1 });
-    tl.fromTo(
-      hiSplit.words,
-      { yPercent: 110, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.08, onComplete: () => hiSplit.revert() },
-      0.6
-    );
-  }
-
-  // 0.75 "Abinash" chars rise from mask + slight rotateX + single sheen sweep after landing
-  if (nameAccent) {
-    const nameSplit = SplitText.create(nameAccent, { type: 'chars', aria: 'auto' });
-    gsap.set(nameAccent, { opacity: 1, perspective: 600 });
-    tl.fromTo(
-      nameSplit.chars,
-      { yPercent: 110, rotateX: -40, opacity: 0 },
-      {
-        yPercent: 0,
-        rotateX: 0,
-        opacity: 1,
-        duration: 1.0,
-        stagger: 0.035,
-        ease: 'power4.out',
-        onComplete: () => {
-          nameSplit.revert();
-          nameAccent.classList.add('is-sheening');
-          setTimeout(() => nameAccent.classList.remove('is-sheening'), 1200);
-        },
-      },
-      0.75
-    );
-  }
-
-  // 0.95 "Kumar Chaudhary" chars
+  // 0.36 "Kumar Chaudhary" slides up cleanly
   if (surname) {
-    const surSplit = SplitText.create(surname, { type: 'chars', aria: 'auto' });
-    gsap.set(surname, { opacity: 1, perspective: 600 });
     tl.fromTo(
-      surSplit.chars,
-      { yPercent: 110, rotateX: -35, opacity: 0 },
-      {
-        yPercent: 0,
-        rotateX: 0,
-        opacity: 1,
-        duration: 0.9,
-        stagger: 0.02,
-        ease: 'power4.out',
-        onComplete: () => surSplit.revert(),
-      },
-      0.95
+      surname,
+      { yPercent: 55, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.5, ease: MOTION.ease.out },
+      0.36
     );
   }
 
-  // 1.10 Paragraph lines fade up
+  // 0.44 Description fades up
   if (desc) {
-    const descSplit = SplitText.create(desc, { type: 'lines', aria: 'auto' });
-    gsap.set(desc, { opacity: 1 });
     tl.fromTo(
-      descSplit.lines,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, onComplete: () => descSplit.revert() },
-      1.1
+      desc,
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.48, ease: MOTION.ease.out },
+      0.44
     );
   }
 
-  // 1.20 Right block role label clip-path from right + FULL-STACK / DEVELOPER mask reveal
+  // 0.46 Right block role label + FULL-STACK / DEVELOPER reveal
   if (roleLabel) {
     if (window.innerWidth < 768) {
       tl.fromTo(
         roleLabel,
         { y: 10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, clearProps: 'clipPath,transform' },
-        1.2
+        { y: 0, opacity: 1, duration: 0.45, clearProps: 'clipPath,transform' },
+        0.46
       );
     } else {
       tl.fromTo(
         roleLabel,
         { clipPath: 'inset(0 0 0 100%)', opacity: 0 },
-        { clipPath: 'inset(0 0 0 0%)', opacity: 1, duration: 0.75, clearProps: 'clipPath' },
-        1.2
+        { clipPath: 'inset(0 0 0 0%)', opacity: 1, duration: 0.52, clearProps: 'clipPath' },
+        0.46
       );
     }
   }
   if (roleLines.length) {
     tl.fromTo(
       roleLines,
-      { yPercent: 110, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.1 },
-      1.24
+      { yPercent: 85, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: MOTION.ease.out },
+      0.5
     );
   }
 
-  // 1.30 Buttons fade up
+  // 0.54 Buttons fade up with slight scale (0.95 -> 1)
   if (btns.length) {
     tl.fromTo(
       btns,
-      { y: 22, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, clearProps: 'transform' },
-      1.3
+      { y: 16, scale: 0.95, opacity: 0 },
+      { y: 0, scale: 1, opacity: 1, duration: 0.46, stagger: 0.07, clearProps: 'transform' },
+      0.54
     );
   }
 
-  // 1.60 Scroll indicator
+  // 0.68 Scroll indicator fades in (total intro completes ~1.08s)
   if (scrollInd) {
     tl.fromTo(
       scrollInd,
-      { y: 12, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7 },
-      1.6
+      { y: 10, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.4 },
+      0.68
     );
   }
 }
@@ -731,21 +767,41 @@ function waitForFontsThenIntro() {
 function initSectionReveals() {
   if (prefersReducedMotion) return;
 
-  // Section headings line-by-line mask reveal
-  document.querySelectorAll('[data-split-heading]').forEach((heading) => {
-    const split = SplitText.create(heading, { type: 'lines', mask: 'lines', aria: 'auto' });
+  // Eyebrow fade + line draw
+  document.querySelectorAll('.section-eyebrow').forEach((eyebrow) => {
+    eyebrow.classList.add('is-pre-reveal');
     gsap.fromTo(
-      split.lines,
+      eyebrow,
+      { opacity: 0, x: -10 },
+      {
+        opacity: 1,
+        x: 0,
+        duration: MOTION.duration.base,
+        ease: MOTION.ease.out,
+        scrollTrigger: { trigger: eyebrow, start: 'top 84%', once: true },
+        onStart: () => {
+          eyebrow.classList.remove('is-pre-reveal');
+          eyebrow.classList.add('is-revealed');
+        },
+      }
+    );
+  });
+
+  // Section headings word-by-word mask reveal
+  document.querySelectorAll('[data-split-heading]').forEach((heading) => {
+    const split = SplitText.create(heading, { type: 'words', mask: 'words', aria: 'auto' });
+    gsap.fromTo(
+      split.words,
       { yPercent: 110, opacity: 0 },
       {
         yPercent: 0,
         opacity: 1,
-        duration: 0.85,
-        stagger: 0.08,
-        ease: 'expo.out',
+        duration: MOTION.duration.reveal * 0.85,
+        stagger: MOTION.stagger.word,
+        ease: MOTION.ease.out,
         scrollTrigger: {
           trigger: heading,
-          start: 'top 86%',
+          start: 'top 84%',
           once: true,
         },
         onComplete: () => split.revert(),
@@ -753,16 +809,133 @@ function initSectionReveals() {
     );
   });
 
-  // Generic stagger cards
+  // Subtitles fade up after headings
+  document.querySelectorAll('.section-subtitle').forEach((sub) => {
+    gsap.fromTo(
+      sub,
+      { y: 16, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: MOTION.duration.slow,
+        delay: 0.12,
+        ease: MOTION.ease.out,
+        scrollTrigger: { trigger: sub, start: 'top 84%', once: true },
+      }
+    );
+  });
+
+  // About photo clip-path reveal + subtle desktop scroll parallax (~30px slower)
+  const aboutFrame = document.querySelector('.about-photo-frame');
+  if (aboutFrame) {
+    gsap.fromTo(
+      aboutFrame,
+      { clipPath: 'inset(12% 0% 0% 0%)', opacity: 0 },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        opacity: 1,
+        duration: MOTION.duration.reveal,
+        ease: MOTION.ease.out,
+        clearProps: 'clipPath',
+        scrollTrigger: { trigger: aboutFrame, start: 'top 82%', once: true },
+      }
+    );
+    if (isFinePointer && window.innerWidth >= 900) {
+      const aboutImg = aboutFrame.querySelector('img');
+      if (aboutImg) {
+        gsap.to(aboutImg, {
+          y: 30,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: aboutFrame,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    }
+  }
+
+  // About highlight icons pop
+  document.querySelectorAll('.about-highlight-icon').forEach((icon, i) => {
+    gsap.fromTo(
+      icon,
+      { scale: 0.8, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: MOTION.duration.base,
+        delay: i * 0.08,
+        ease: MOTION.ease.out,
+        scrollTrigger: { trigger: icon, start: 'top 86%', once: true },
+      }
+    );
+  });
+
+  // Skill chips fast pop-in per card
+  document.querySelectorAll('.skill-group-card').forEach((card) => {
+    const chips = card.querySelectorAll('.skill-chip');
+    if (!chips.length) return;
+    gsap.fromTo(
+      chips,
+      { scale: 0.88, opacity: 0, y: 10 },
+      {
+        scale: 1,
+        opacity: 1,
+        y: 0,
+        duration: MOTION.duration.base,
+        stagger: MOTION.stagger.chip,
+        ease: MOTION.ease.out,
+        clearProps: 'transform',
+        scrollTrigger: { trigger: card, start: 'top 82%', once: true },
+      }
+    );
+  });
+
+  // Beyond The Code: PASSIONS horizontal scroll parallax (~10% scroll speed, desktop)
+  const passionsWord = document.querySelector('.interests-bg-word');
+  if (passionsWord && isFinePointer && window.innerWidth >= 900) {
+    gsap.to(passionsWord, {
+      x: 72,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#interests',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  }
+
+  // Footer giant ABINASH wordmark staggered char reveal
+  const footerWordmark = document.querySelector('.footer-wordmark');
+  if (footerWordmark) {
+    const wmSplit = SplitText.create(footerWordmark, { type: 'chars', aria: 'none' });
+    gsap.fromTo(
+      wmSplit.chars,
+      { yPercent: 60, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: MOTION.duration.slow,
+        stagger: 0.04,
+        ease: MOTION.ease.out,
+        scrollTrigger: { trigger: footerWordmark, start: 'top 92%', once: true },
+        onComplete: () => wmSplit.revert(),
+      }
+    );
+  }
+
+  // Generic stagger cards (~18% visible, once)
   const revealGroups = [
     '.credentials-strip',
-    '.about-photo-frame',
     '.about-subheading, .about-body, .about-edu-line, .about-highlight-item, .about-cta',
     '.skill-group-card',
     '.project-card',
     '.passions-gallery',
     '.contact-info, .contact-form',
-    '.footer-grid, .footer-signature',
+    '.footer-grid > .footer-col',
   ];
 
   revealGroups.forEach((selector) => {
@@ -770,17 +943,17 @@ function initSectionReveals() {
     if (!els.length) return;
     gsap.fromTo(
       els,
-      { y: 28, opacity: 0 },
+      { y: 24, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: 'power3.out',
+        duration: MOTION.duration.slow,
+        stagger: MOTION.stagger.card,
+        ease: MOTION.ease.out,
         clearProps: 'transform',
         scrollTrigger: {
           trigger: els[0],
-          start: 'top 88%',
+          start: 'top 82%',
           once: true,
         },
       }
@@ -819,15 +992,15 @@ function initTimelineScrollDraw() {
     const card = item.querySelector('.timeline-card');
     ScrollTrigger.create({
       trigger: item,
-      start: 'top 78%',
+      start: 'top 62%',
       once: true,
       onEnter: () => {
         item.classList.add('is-lit');
         if (card) {
           gsap.fromTo(
             card,
-            { x: 24, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.65, ease: 'expo.out', clearProps: 'transform' }
+            { x: 28, opacity: 0 },
+            { x: 0, opacity: 1, duration: MOTION.duration.slow, ease: MOTION.ease.out, clearProps: 'transform' }
           );
         }
       },
@@ -857,7 +1030,7 @@ function setStatCounts(stats) {
 }
 
 function initCounters() {
-  const statEls = document.querySelectorAll('.stat-number');
+  const statEls = document.querySelectorAll('.stat-number, .stat-rank');
   if (!statEls.length) return;
 
   const observer = new IntersectionObserver(
@@ -1193,8 +1366,8 @@ function initProjectCardEffects() {
       card.style.setProperty('--mx', `${x}px`);
       card.style.setProperty('--my', `${y}px`);
 
-      const rotateY = ((x / rect.width) - 0.5) * 8; // max ±4°
-      const rotateX = ((y / rect.height) - 0.5) * -8;
+      const rotateY = ((x / rect.width) - 0.5) * 12; // max ±6°
+      const rotateX = ((y / rect.height) - 0.5) * -12;
       gsap.to(card, {
         rotateX,
         rotateY,
@@ -1531,16 +1704,20 @@ function initCopyEmail() {
   const emailEl = document.querySelector('[data-email]');
   if (!btn || !emailEl) return;
 
+  const originalHtml = btn.innerHTML;
+  const checkHtml = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Copied!</span>';
+
   btn.addEventListener('click', async () => {
     const email = emailEl.textContent.trim();
     try {
       await navigator.clipboard.writeText(email);
       showToast('Email copied to clipboard');
-      const label = btn.querySelector('span');
-      if (label) {
-        label.textContent = 'Copied!';
-        setTimeout(() => { label.textContent = 'Copy'; }, 2000);
-      }
+      btn.classList.add('is-copied');
+      btn.innerHTML = checkHtml;
+      setTimeout(() => {
+        btn.classList.remove('is-copied');
+        btn.innerHTML = originalHtml;
+      }, 1500);
     } catch {
       showToast(email);
     }
@@ -1599,7 +1776,13 @@ function initContactForm() {
       setFieldError('message', 'Please write at least 10 characters.');
       valid = false;
     }
-    if (!valid) return;
+    if (!valid) {
+      submitBtn.classList.remove('is-error');
+      void submitBtn.offsetWidth;
+      submitBtn.classList.add('is-error');
+      setTimeout(() => submitBtn.classList.remove('is-error'), 450);
+      return;
+    }
 
     submitBtn.disabled = true;
     submitBtn.classList.add('is-loading');
@@ -1613,13 +1796,22 @@ function initContactForm() {
       });
       showStatus("Message sent! I'll get back to you soon.", 'success');
       showToast('Message sent successfully');
+      submitBtn.classList.remove('is-loading');
+      submitBtn.classList.add('is-success');
+      if (submitLabel) submitLabel.textContent = '✓ Sent!';
       form.reset();
+      setTimeout(() => {
+        submitBtn.classList.remove('is-success');
+        if (submitLabel) submitLabel.textContent = 'Send Message';
+      }, 2200);
     } catch (err) {
       showStatus(err.message || 'Unable to send message right now. Please email directly.', 'error');
+      submitBtn.classList.remove('is-loading');
+      submitBtn.classList.add('is-error');
+      if (submitLabel) submitLabel.textContent = 'Send Message';
+      setTimeout(() => submitBtn.classList.remove('is-error'), 450);
     } finally {
       submitBtn.disabled = false;
-      submitBtn.classList.remove('is-loading');
-      if (submitLabel) submitLabel.textContent = 'Send Message';
     }
   });
 }
@@ -1939,6 +2131,7 @@ initBackgroundOrbs();
 initLenis();
 initNavbar();
 initMagneticButtons();
+initCustomCursor();
 initKathmanduClock();
 initCopyEmail();
 initContactForm();

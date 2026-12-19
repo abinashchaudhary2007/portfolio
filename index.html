@@ -59,7 +59,16 @@
   </script>
 </head>
 
-<body class="portfolio-site is-loading">
+<body class="portfolio-site">
+  <script>
+    (function () {
+      try {
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.body.classList.add('is-loading');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!-- 2px accent scroll-progress bar -->
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -256,7 +265,7 @@
             <span class="cred-rank-trophy" aria-hidden="true">🏆</span>
             <span class="cred-rank-copy">
               <span class="cred-mono">CSIT Rank</span>
-              <strong class="cred-value-static">166</strong>
+              <strong class="cred-value-static stat-rank" data-count="166">166</strong>
             </span>
           </div>
           <div class="cred-divider" aria-hidden="true"></div>
