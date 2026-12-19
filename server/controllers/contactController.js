@@ -25,7 +25,11 @@ const mapRow = (row) => {
 
 export const createContact = async (req, res, next) => {
   try {
-    const { name, email, subject, message } = req.body;
+    const { name, email, subject, message, website } = req.body;
+
+    if (typeof website === 'string' && website.trim()) {
+      return res.status(201).json({ message: 'Message submitted' });
+    }
 
     if (!name || !email || !subject || !message) {
       return res.status(400).json({ message: 'All fields are required' });

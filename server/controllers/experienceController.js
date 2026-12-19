@@ -1,26 +1,13 @@
 import { supabase } from '../config/db.js';
 import { getFallbackStore, isFallbackMode, seedFallbackData } from '../utils/fallbackStore.js';
+import { portfolioData } from '../../src/data/portfolio.js';
 
-const DEFAULT_EXPERIENCES = [
-  {
-    title: '3+Hackathon participation',
-    period: '2026',
-    description: 'Successful participation in hackathon building Nyaya Mitra, a legal aid platform for underserved communities. Connect grow a platform for students to learn, earn and grow.',
-    display_order: 1
-  },
-  {
-    title: 'Open Source Contributor',
-    period: '2026',
-    description: 'Active contributor to open-source projects with meaningful PRs merged into community repositories.',
-    display_order: 2
-  },
-  {
-    title: 'BSc. CSIT Student',
-    period: '2026- Present',
-    description: 'Pursuing Computer Science & Information Technology with focus on software engineering and web development.',
-    display_order: 3
-  }
-];
+const DEFAULT_EXPERIENCES = portfolioData.timeline.map(({ title, period, description, order }) => ({
+  title,
+  period,
+  description,
+  display_order: order,
+}));
 
 const mapRow = (row, index = 0) => {
   if (!row) return null;

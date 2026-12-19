@@ -4,40 +4,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Abinash Kumar Chaudhary - Full-Stack Developer & CSIT Student Portfolio" />
-  <meta name="keywords" content="developer, portfolio, full-stack, react, node" />
+  <meta name="description" content="Abinash Kumar Chaudhary is a CSIT student and full-stack developer in Kathmandu, Nepal, building thoughtful digital products." />
+  <meta name="keywords" content="developer, portfolio, full-stack, react, node, CSIT, Nepal" />
   <meta name="author" content="Abinash Kumar Chaudhary" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abinash Kumar Chaudhary | Full-Stack Developer" />
+  <meta property="og:description" content="Building useful web products for real problems in Nepal." />
+  <meta property="og:url" content="https://www.chaudharyabinash.com.np/" />
+  <meta property="og:image" content="https://www.chaudharyabinash.com.np/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Abinash Kumar Chaudhary | Full-Stack Developer" />
+  <meta name="twitter:description" content="Building useful web products for real problems in Nepal." />
+  <meta name="twitter:image" content="https://www.chaudharyabinash.com.np/og.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Abinash Kumar Chaudhary | Full-Stack Developer</title>
+
+  <!-- Fonts: Clash Display (Fontshare) + Inter + JetBrains Mono + fallback Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- Preload active hero portrait (swap to /images/hero-portrait.png once transparent PNG is added) -->
+  <link rel="preload" as="image" href="/abinash-profile.jpg" fetchpriority="high" />
+
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Abinash Kumar Chaudhary",
+      "url": "https://www.chaudharyabinash.com.np/",
+      "jobTitle": "Full-Stack Developer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kathmandu",
+        "addressCountry": "NP"
+      },
+      "sameAs": [
+        "https://github.com/abinashchaudhary2007",
+        "https://www.instagram.com/jaiz_abhi08"
+      ]
+    }
+  </script>
 </head>
 
-<body>
-  <div id="loader">
-    <div class="loader-content">
-      <div class="loader-spinner"></div>
-      <span>Loading...</span>
-    </div>
-  </div>
+<body class="portfolio-site is-loading">
+  <!-- 2px accent scroll-progress bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <nav id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo">&lt; /&gt;</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <!-- Navbar -->
+  <header id="navbar" class="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Abinash Kumar Chaudhary home">
+        ABINASH<span class="nav-logo-dot">.</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary navigation">
+        <div class="nav-pill" aria-hidden="true"></div>
+        <ul class="nav-links" id="primary-navigation">
+          <li><a href="#hero" data-nav="hero" class="is-active">HOME</a></li>
+          <li><a href="#about" data-nav="about">ABOUT</a></li>
+          <li><a href="#skills" data-nav="skills">SKILLS</a></li>
+          <li><a href="#projects" data-nav="projects">PROJECTS</a></li>
+          <li><a href="#experience" data-nav="experience">EXPERIENCE</a></li>
+          <li><a href="#interests" data-nav="interests">INTERESTS</a></li>
+          <li><a href="#contact" data-nav="contact">CONTACT</a></li>
+        </ul>
+      </nav>
+
       <div class="nav-actions">
-        <button id="theme-toggle" aria-label="Toggle theme">
-          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2">
+        <a href="/resume.pdf" id="resume-btn" class="nav-resume-btn" target="_blank" rel="noreferrer">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+          <span>RESUME</span>
+        </a>
+
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5" />
             <line x1="12" y1="1" x2="12" y2="3" />
             <line x1="12" y1="21" x2="12" y2="23" />
@@ -48,641 +107,560 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           </svg>
-          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon-moon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
-        <a href="/resume1.jpg" id="resume-btn" class="btn-resume" download>
-          Resume
+
+        <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile full-screen overlay menu -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-menu-links">
+        <li><a href="#hero" data-mobile-link><span class="mobile-link-num">00</span>HOME</a></li>
+        <li><a href="#about" data-mobile-link><span class="mobile-link-num">01</span>ABOUT</a></li>
+        <li><a href="#skills" data-mobile-link><span class="mobile-link-num">02</span>SKILLS</a></li>
+        <li><a href="#projects" data-mobile-link><span class="mobile-link-num">03</span>PROJECTS</a></li>
+        <li><a href="#experience" data-mobile-link><span class="mobile-link-num">04</span>EXPERIENCE</a></li>
+        <li><a href="#interests" data-mobile-link><span class="mobile-link-num">05</span>INTERESTS</a></li>
+        <li><a href="#contact" data-mobile-link><span class="mobile-link-num">06</span>CONTACT</a></li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <a href="/resume.pdf" class="mobile-resume-link" target="_blank" rel="noreferrer">
+          <span>View Resume</span>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
       </div>
-      <button id="mobile-toggle" aria-label="Toggle mobile menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
-  <main>
-    <section id="hero">
-      <div class="hero-bg-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
+  <main id="main-content">
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <!-- Layer 0: Base + Radial Glow + Film Grain -->
+      <div class="hero-layer-bg" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="hero-noise"></div>
       </div>
-      <div class="container hero-container">
-        <div class="hero-content">
-          <p class="hero-greeting">Hello, I'm</p>
-          <h1 class="hero-name">Abinash Kumar<br />Chaudhary</h1>
-          <div class="hero-title-wrapper">
-            <span class="hero-title-prefix">A&nbsp;</span>
-            <span id="typing-text" class="typing-text"></span>
-            <span class="typing-cursor">|</span>
-          </div>
-          <p class="hero-description">Passionate CSIT student and full-stack developer crafting elegant digital
-            experiences with modern web technologies.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#contact" class="btn btn-outline">Contact Me</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-number" data-count="10">0</span>+
-              <span class="stat-label">Projects</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number" data-count="5">0</span>+
-              <span class="stat-label">Technologies</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number" data-count="3">0</span>+
-              <span class="stat-label">Hackathons</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-avatar-wrapper">
-            <div class="hero-avatar-ring hero-avatar-ring-outer"></div>
-            <div class="hero-avatar-ring hero-avatar-ring-inner"></div>
-            <div class="hero-avatar">
-              <img src="Abhi2.jpg" alt="Abinash Kumar Chaudhary" />
-            </div>
-            <div class="hero-avatar-badge">
-              <span>Available for work</span>
-              <span class="badge-dot"></span>
-            </div>
-            <div class="csit-rank-badge">
-              <span class="csit-rank-icon">🏆</span>
-              <span class="csit-rank-text">CSIT RANK: <strong>166</strong></span>
-            </div>
-          </div>
+
+      <!-- Layer 1: Giant Background Word -->
+      <div class="hero-layer-word" aria-hidden="true">
+        <span class="hero-bg-word">PORTFOLIO</span>
+      </div>
+
+      <!-- Layer 2: Portrait (anchored bottom center) -->
+      <!-- TODO: Drop background-removed PNG at public/images/hero-portrait.png and switch src below -->
+      <div class="hero-layer-portrait">
+        <div class="hero-portrait-parallax">
+          <img
+            id="hero-portrait-img"
+            class="hero-portrait-img is-fallback"
+            src="/abinash-profile.jpg"
+            alt="Portrait of Abinash Kumar Chaudhary"
+            width="672"
+            height="672"
+            decoding="async"
+            fetchpriority="high"
+          />
         </div>
       </div>
-      <div class="scroll-indicator">
-        <div class="scroll-arrow"></div>
+
+      <!-- Layer 3 & Layer 4: Content blocks -->
+      <div class="hero-content-wrap">
+        <!-- Layer 3: Left text block -->
+        <div class="hero-left">
+          <h1 class="hero-heading">
+            <span class="hero-line hero-line-1">
+              <span class="mask-line"><span class="mask-inner"><span class="hi-word">Hi</span> <span class="im-word">I'm</span></span></span>
+            </span>
+            <span class="hero-line hero-line-2">
+              <span class="mask-line"><span class="mask-inner hero-name-accent">Abinash</span></span>
+            </span>
+            <span class="hero-line hero-line-3">
+              <span class="mask-line"><span class="mask-inner hero-surname">Kumar Chaudhary</span></span>
+            </span>
+          </h1>
+
+          <p class="hero-description">
+            I build thoughtful web products that help solve real problems in Nepal, from access to legal aid to everyday digital tools.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="/resume.pdf" class="hero-pill-btn magnetic-btn" target="_blank" rel="noreferrer">
+              <span class="btn-fill" aria-hidden="true"></span>
+              <span class="btn-inner">
+                <svg class="btn-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                <span>View Resume</span>
+              </span>
+            </a>
+
+            <a href="#projects" class="hero-pill-btn magnetic-btn">
+              <span class="btn-fill" aria-hidden="true"></span>
+              <span class="btn-inner">
+                <svg class="btn-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+                <span>View Projects</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Layer 4: Right role block -->
+        <div class="hero-right">
+          <div class="hero-role-rotator" aria-live="polite">
+            <span id="role-rotator-text" class="hero-role-eyebrow">OPEN SOURCE ENTHUSIAST</span>
+          </div>
+          <div class="hero-role-title" aria-label="Full-Stack Developer">
+            <span class="mask-line"><span class="mask-inner">FULL-STACK</span></span>
+            <span class="mask-line"><span class="mask-inner">DEVELOPER</span></span>
+          </div>
+        </div>
       </div>
+
+      <!-- Bottom center scroll indicator -->
+      <a href="#credentials" class="hero-scroll-indicator" aria-label="Scroll to next section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-mouse-dot"></span>
+        </span>
+        <span class="scroll-label">SCROLL DOWN</span>
+      </a>
     </section>
 
-    <section id="about">
+    <!-- ==================== CREDENTIALS STRIP ==================== -->
+    <section id="credentials" class="credentials-section" aria-label="Credentials and highlights">
       <div class="container">
-        <h2 class="section-title reveal">About Me</h2>
-        <p class="section-subtitle reveal">Get to know me better</p>
-        <div class="about-grid">
-          <div class="about-image reveal">
-            <div class="about-img-wrapper">
-              <img src="Abhi.jpg?auto=compress&cs=tinysrgb&w=600" alt="Abinash Kumar Chaudhary" loading="lazy" />
-              <div class="about-img-border"></div>
-            </div>
+        <div class="credentials-strip">
+          <div class="cred-item cred-availability">
+            <span class="availability-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="availability-label">Available for work</span>
+            </span>
           </div>
-          <div class="about-content reveal">
-            <h3>CSIT Student & Aspiring Developer</h3>
-            <p>I'm Abinash Kumar Chaudhary, a Computer Science & Information Technology student with a deep passion for
-              building impactful software solutions. I specialize in full-stack development using the MERN stack and
-              enjoy transforming complex problems into elegant, user-friendly applications.</p>
-            <p>When I'm not coding, you'll find me participating in hackathons, exploring new technologies, or
-              contributing to open-source projects. I believe in continuous learning and pushing the boundaries of
-              what's possible with code.</p>
-            <div class="about-details">
-              <div class="detail-item">
-                <span class="detail-label">Name</span>
-                <span class="detail-value">Abinash Kumar Chaudhary</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Education</span>
-                <span class="detail-value">BSc. CSIT</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Focus</span>
-                <span class="detail-value">Full-Stack Development</span>
-              </div>
-              <div class="detail-item">
-                <span class="detail-label">Location</span>
-                <span class="detail-value">Kathmandu Nepal</span>
-              </div>
-            </div>
-            <a href="#contact" class="btn btn-primary">Let's Talk</a>
+          <div class="cred-divider" aria-hidden="true"></div>
+          <div class="cred-item cred-rank">
+            <span class="cred-rank-trophy" aria-hidden="true">🏆</span>
+            <span class="cred-rank-copy">
+              <span class="cred-mono">CSIT Rank</span>
+              <strong class="cred-value-static">166</strong>
+            </span>
+          </div>
+          <div class="cred-divider" aria-hidden="true"></div>
+          <div class="cred-item cred-stat">
+            <span class="cred-number-wrap">
+              <span class="stat-number" data-count="2">2</span><span class="stat-suffix"></span>
+            </span>
+            <span class="cred-label">Projects</span>
+          </div>
+          <div class="cred-divider" aria-hidden="true"></div>
+          <div class="cred-item cred-stat">
+            <span class="cred-number-wrap">
+              <span class="stat-number" data-count="19">19</span><span class="stat-suffix"></span>
+            </span>
+            <span class="cred-label">Technologies</span>
+          </div>
+          <div class="cred-divider" aria-hidden="true"></div>
+          <div class="cred-item cred-stat">
+            <span class="cred-number-wrap">
+              <span class="stat-number" data-count="3">3</span><span class="stat-suffix">+</span>
+            </span>
+            <span class="cred-label">Hackathons</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="skills">
-      <div class="container">
-        <h2 class="section-title reveal">Skills</h2>
-        <p class="section-subtitle reveal">Technologies I work with</p>
-        <div class="skills-grid">
-          <div class="skill-category reveal" data-category="frontend">
-            <div class="skill-category-header">
-              <div class="skill-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </div>
-              <h3>Frontend</h3>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item"><span>HTML5</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="95"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>CSS3</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="90"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>JavaScript</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="85"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>React</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="80"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>Tailwind CSS</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="85"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="skill-category reveal" data-category="backend">
-            <div class="skill-category-header">
-              <div class="skill-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              </div>
-              <h3>Backend</h3>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item"><span>Node.js</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="80"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>Express.js</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="75"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="skill-category reveal" data-category="database">
-            <div class="skill-category-header">
-              <div class="skill-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2">
-                  <ellipse cx="12" cy="5" rx="9" ry="3" />
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-                </svg>
-              </div>
-              <h3>Database</h3>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item"><span>MongoDB</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="75"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>MySQL</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="70"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="skill-category reveal" data-category="tools">
-            <div class="skill-category-header">
-              <div class="skill-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                </svg>
-              </div>
-              <h3>Tools</h3>
-            </div>
-            <div class="skill-items">
-              <div class="skill-item"><span>Git & GitHub</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="85"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>Figma</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="70"></div>
-                </div>
-              </div>
-              <div class="skill-item"><span>Vercel</span>
-                <div class="skill-bar">
-                  <div class="skill-fill" data-level="75"></div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- Slow infinite tech-stack marquee (pauses on hover) -->
+        <div class="marquee-wrap" aria-label="Technology stack marquee">
+          <div id="tech-marquee-track" class="marquee-track"></div>
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="section">
       <div class="container">
-        <h2 class="section-title reveal">Projects</h2>
-        <p class="section-subtitle reveal">My recent work</p>
-        <div class="project-filters reveal">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-          <button class="filter-btn" data-filter="frontend">Frontend</button>
-          <button class="filter-btn" data-filter="tool">Tool</button>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card reveal" data-category="fullstack">
-            <div class="project-image">
-              <img src="nyayamitra.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Nyaya Mitra" loading="lazy" />
-              <div class="project-overlay">
-                <a href="https://anthropicaah-nyayamitra.vercel.app/" class="project-link" aria-label="View project">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-                <a href="#" class="project-link" aria-label="View code">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-info">
-              <h3>Nyaya Mitra</h3>
-              <p>A legal aid platform connecting citizens with legal resources, featuring AI-powered document analysis
-                and lawyer matching.</p>
-              <div class="project-tech">
-                <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span>
-              </div>
-            </div>
-          </article>
-          <article class="project-card reveal" data-category="frontend">
-            <div class="project-image">
-              <img src="portfolio.png" alt="Portfolio Website" loading="lazy" />
-              <div class="project-overlay">
-                <a href="https://abinashkumarchaudhary.netlify.app" class="project-link" aria-label="View project">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-                <a href="#" class="project-link" aria-label="View code">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-info">
-              <h3>Portfolio Website</h3>
-              <p>A modern, responsive personal portfolio with smooth animations, dark mode, and clean design principles.
-              </p>
-              <div class="project-tech">
-                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Vite</span>
-              </div>
-            </div>
-          </article>
-          <article class="project-card reveal" data-category="fullstack">
-            <div class="project-image">
-              <img
-                src="https://images.pexels.com/photos/2619970/pexels-photo-2619970.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="Task Manager" loading="lazy" />
-              <div class="project-overlay">
-                <a href="https://hackathon-nyayamitra.vercel.app/" class="project-link" aria-label="View project">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-                <a href="#" class="project-link" aria-label="View code">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-info">
-              <h3>Task Manager App</h3>
-              <p>Full-stack task management application with user authentication, real-time updates, and collaborative
-                features.</p>
-              <div class="project-tech">
-                <span>React</span><span>Node.js</span><span>MongoDB</span><span>Socket.io</span>
-              </div>
-            </div>
-          </article>
-          <article class="project-card reveal" data-category="tool">
-            <div class="project-image">
-              <img
-                src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="CLI Tool" loading="lazy" />
-              <div class="project-overlay">
-                <a href="#" class="project-link" aria-label="View project">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-                <a href="#" class="project-link" aria-label="View code">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path
-                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-info">
-              <h3>Dev CLI Toolkit</h3>
-              <p>Command-line toolkit for scaffolding projects, managing configurations, and automating development
-                workflows.</p>
-              <div class="project-tech">
-                <span>Node.js</span><span>Commander.js</span><span>Chalk</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+        <header class="section-header">
+          <span class="section-eyebrow">01 — ABOUT</span>
+          <h2 class="section-title" data-split-heading>About Me</h2>
+          <p class="section-subtitle">CSIT student and full-stack builder focused on clear, purposeful web products.</p>
+        </header>
 
-    <section id="experience">
-      <div class="container">
-        <h2 class="section-title reveal">Experience & Achievements</h2>
-        <p class="section-subtitle reveal">My journey so far</p>
-        <div class="experience-grid">
-          <div class="timeline reveal">
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <span class="timeline-date">2026</span>
-                <h3>3+Hackathon participation</h3>
-                <p>Successful participation in hackathon building Nyaya Mitra, a legal aid platform for underserved
-                  communities.Connect grow a platform for students to learn, earn and grow.</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <span class="timeline-date">2026</span>
-                <h3>Open Source Contributor</h3>
-                <p>Active contributor to open-source projects with meaningful PRs merged into community repositories.
-                </p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <span class="timeline-date">2026- Present</span>
-                <h3>BSc. CSIT Student</h3>
-                <p>Pursuing Computer Science & Information Technology with focus on software engineering and web
-                  development.</p>
-              </div>
+        <div class="about-layout">
+          <div class="about-media-col">
+            <div class="about-photo-frame">
+              <img src="/abinash-about.jpg" alt="Abinash Kumar Chaudhary casual portrait" loading="lazy" width="600" height="750" />
             </div>
           </div>
-          <div class="achievements reveal">
-            <h3>Certifications & Awards</h3>
-            <div class="achievement-list">
-              <div class="achievement-card">
-                <div class="achievement-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path
-                      d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4>Hackathon experienced</h4>
-                  <p>3+ Hackathon participation 2026</p>
-                </div>
-              </div>
-              <div class="achievement-card">
-                <div class="achievement-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <path d="M3 9h18" />
-                    <path d="M9 21V9" />
-                  </svg>
-                </div>
-                <div>
-                  <h4>Web Development</h4>
-                  <p>Certified Full-Stack Developer</p>
-                </div>
-              </div>
-              <div class="achievement-card">
-                <div class="achievement-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="8" r="7" />
-                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                  </svg>
-                </div>
-                <div>
-                  <h4>Problem Solving</h4>
-                  <p>Competitive Programming Finalist</p>
-                </div>
-              </div>
-              <div class="achievement-card">
-                <div class="achievement-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <h4>CS Fundamentals</h4>
-                  <p>Data Structures & Algorithms Certified</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title reveal">Get In Touch</h2>
-        <p class="section-subtitle reveal">Let's work together</p>
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <h3>Let's build something amazing</h3>
-            <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-              Feel free to reach out!</p>
-            <div class="contact-details">
-              <div class="contact-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-                <span>abinashchaudhary2007@gmail.com</span>
+          <div class="about-text-col">
+            <h3 class="about-subheading">CSIT Student &amp; Full-Stack Developer</h3>
+            <p class="about-body" id="about-bio">
+              I'm Abinash Kumar Chaudhary, a Computer Science &amp; Information Technology student with a deep passion for building impactful software solutions. I specialize in full-stack development using the MERN stack and enjoy transforming complex problems into elegant, user-friendly applications.
+            </p>
+            <p class="about-body">
+              Outside of coursework, I enjoy hackathons, exploring new technologies, and learning how software can make useful services more accessible across Nepal.
+            </p>
+
+            <dl class="about-details-grid">
+              <div class="detail-box">
+                <dt>Name</dt>
+                <dd data-detail="name">Abinash Kumar Chaudhary</dd>
               </div>
-              <div class="contact-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span> Kathmandu Nepal</span>
+              <div class="detail-box">
+                <dt>Education</dt>
+                <dd data-detail="education">BSc. CSIT — Tribhuvan University</dd>
               </div>
-            </div>
-            <div class="social-links">
-              <a href="https://github.com/abinashchaudhary2007" class="social-link" aria-label="GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-              </a>
-              <a href="#" class="social-link" aria-label="LinkedIn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                </svg>
-              </a>
-              <a href="#" class="social-link" aria-label="Facebook">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.99H7.898v-2.888h2.54V9.845c0-2.507 1.493-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.772-1.63 1.562v1.875h2.773l-.443 2.888h-2.33v6.99C18.343 21.128 22 16.991 22 12z" />
-                </svg>
-              </a>
-              <a href="https://www.instagram.com/jaiz_abhi08?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                class="social-link" aria-label="Instagram">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path
-                    d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.338 3.608 1.313.976.976 1.251 2.242 1.313 3.608.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.338 2.633-1.313 3.608-.976.976-2.242 1.251-3.608 1.313-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.338-3.608-1.313-.976-.976-1.251-2.242-1.313-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.849c.062-1.366.338-2.633 1.313-3.608C4.522 2.501 5.788 2.226 7.154 2.163 8.419 2.105 8.799 2.163 12 2.163zm0-2.163C8.691 0 8.257.013 7.015.072 5.683.131 4.417.406 3.33 1.493 2.242 2.581 1.967 3.847 1.908 5.179.849 6.42.836 6.853.836 12c0 5.147.013 5.58.072 6.821.059 1.332.334 2.598 1.422 3.686 1.087 1.087 2.353 1.362 3.685 1.421 1.241.059 1.675.072 6.822.072s5.58-.013 6.821-.072c1.332-.059 2.598-.334 3.686-1.421 1.087-1.088 1.362-2.354 1.421-3.686.059-1.241.072-1.675.072-6.822s-.013-5.58-.072-6.821c-.059-1.332-.334-2.598-1.421-3.686C20.418.406 19.152.131 17.82.072 16.579.013 16.145 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 1-2.879 0 1.44 1.44 0 0 1 2.879 0z" />
-                </svg>
+              <div class="detail-box">
+                <dt>Focus</dt>
+                <dd data-detail="focus">Full-Stack Development</dd>
+              </div>
+              <div class="detail-box">
+                <dt>Location</dt>
+                <dd data-detail="location">Kathmandu, Nepal</dd>
+              </div>
+            </dl>
+
+            <div class="about-cta">
+              <a href="#contact" class="btn-solid">
+                <span>Let's Talk</span>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </div>
-          <form id="contact-form" class="contact-form reveal">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required placeholder="Your name" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-eyebrow">02 — SKILLS</span>
+          <h2 class="section-title" data-split-heading>Tech Stack &amp; Tools</h2>
+          <p class="section-subtitle">Languages, frameworks, and platforms I use to ship reliable software.</p>
+        </header>
+
+        <div id="skills-grid" class="skills-groups-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow">03 — PROJECTS</span>
+            <h2 class="section-title" data-split-heading>Selected Work</h2>
+            <p class="section-subtitle">Products built to solve real problems with clean engineering.</p>
+          </div>
+          <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+            <span class="filter-pill-indicator" aria-hidden="true"></span>
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="fullstack">Full-Stack</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="tool">Tool</button>
+          </div>
+        </header>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-eyebrow">04 — EXPERIENCE</span>
+          <h2 class="section-title" data-split-heading>Experience &amp; Journey</h2>
+          <p class="section-subtitle">Academic milestones, hackathons, and continuous learning.</p>
+        </header>
+
+        <div id="experience-grid" class="experience-layout is-single">
+          <div class="timeline-wrap">
+            <div class="timeline-track" aria-hidden="true">
+              <div id="timeline-progress" class="timeline-progress"></div>
             </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="your@email.com" />
+            <div id="timeline-list" class="timeline-list"></div>
+          </div>
+
+          <aside id="achievements-block" class="achievements-col" hidden>
+            <h3 class="achievements-heading">Certifications &amp; Awards</h3>
+            <div id="achievement-list" class="achievement-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERESTS / BEYOND THE CODE ==================== -->
+    <section id="interests" class="section interests-section" aria-labelledby="interests-heading">
+      <div class="container interests-container">
+        <span class="interests-bg-word" aria-hidden="true">PASSIONS</span>
+
+        <header class="section-header interests-header">
+          <span class="section-eyebrow interests-eyebrow">// MY PASSIONS</span>
+          <h2 id="interests-heading" class="section-title" data-split-heading>Beyond The Code</h2>
+        </header>
+
+        <div id="passions-gallery" class="passions-gallery" role="group" aria-label="Personal passions and interests"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-eyebrow">05 — CONTACT</span>
+          <h2 class="section-title" data-split-heading>Get In Touch</h2>
+          <p class="section-subtitle">Have a project or idea? Let's turn it into something real.</p>
+        </header>
+
+        <div class="contact-layout">
+          <div class="contact-info">
+            <div class="footer-cta contact-cta-card">
+              <span class="footer-eyebrow">// WHAT'S NEXT?</span>
+              <h3 class="footer-cta-heading">Let's build something together.</h3>
+              <p class="footer-cta-copy">Open to internships, freelance projects, and collaborations.</p>
+              <div class="footer-cta-actions">
+                <a href="mailto:abinashchaudhary2007@gmail.com" class="btn-solid footer-cta-btn">
+                  <span>Say Hello</span>
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+                <a href="/resume.pdf" class="footer-cta-outline" target="_blank" rel="noreferrer">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Download Resume</span>
+                </a>
+              </div>
             </div>
-            <div class="form-group">
+
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="contact-card-meta">
+                  <span class="contact-card-label">Email</span>
+                  <a href="mailto:abinashchaudhary2007@gmail.com" class="contact-card-value" data-email>abinashchaudhary2007@gmail.com</a>
+                </div>
+                <button type="button" class="copy-email-btn" data-copy-email aria-label="Copy email address">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-card-meta">
+                  <span class="contact-card-label">Location</span>
+                  <span class="contact-card-value" data-location>Kathmandu, Nepal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/abinashchaudhary2007" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.instagram.com/jaiz_abhi08" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.338 3.608 1.313.976.976 1.251 2.242 1.313 3.608.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.338 2.633-1.313 3.608-.976.976-2.242 1.251-3.608 1.313-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.338-3.608-1.313-.976-.976-1.251-2.242-1.313-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.849c.062-1.366.338-2.633 1.313-3.608C4.522 2.501 5.788 2.226 7.154 2.163 8.419 2.105 8.799 2.163 12 2.163zm0-2.163C8.691 0 8.257.013 7.015.072 5.683.131 4.417.406 3.33 1.493 2.242 2.581 1.967 3.847 1.908 5.179.849 6.42.836 6.853.836 12c0 5.147.013 5.58.072 6.821.059 1.332.334 2.598 1.422 3.686 1.087 1.087 2.353 1.362 3.685 1.421 1.241.059 1.675.072 6.822.072s5.58-.013 6.821-.072c1.332-.059 2.598-.334 3.686-1.421 1.087-1.088 1.362-2.354 1.421-3.686.059-1.241.072-1.675.072-6.822s-.013-5.58-.072-6.821c-.059-1.332-.334-2.598-1.421-3.686C20.418.406 19.152.131 17.82.072 16.579.013 16.145 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 1-2.879 0 1.44 1.44 0 0 1 2.879 0z"/></svg>
+                <span>Instagram</span>
+              </a>
+              <a href="#" id="linkedin-link" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" hidden>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="float-field">
+              <input type="text" id="name" name="name" required placeholder=" " autocomplete="name" />
+              <label for="name">Your Name</label>
+              <span class="field-error" id="err-name" role="alert"></span>
+            </div>
+
+            <div class="float-field">
+              <input type="email" id="email" name="email" required placeholder=" " autocomplete="email" />
+              <label for="email">Email Address</label>
+              <span class="field-error" id="err-email" role="alert"></span>
+            </div>
+
+            <div class="float-field">
+              <input type="text" id="subject" name="subject" required placeholder=" " />
               <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" required placeholder="What's this about?" />
+              <span class="field-error" id="err-subject" role="alert"></span>
             </div>
-            <div class="form-group">
+
+            <div class="float-field">
+              <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" required
-                placeholder="Tell me about your project..."></textarea>
+              <span class="field-error" id="err-message" role="alert"></span>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-            <div id="form-status"></div>
+
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button type="submit" id="contact-submit" class="btn-solid btn-full">
+              <span class="submit-label">Send Message</span>
+              <span class="submit-spinner" aria-hidden="true"></span>
+            </button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="site-footer" class="site-footer" role="contentinfo">
     <div class="container footer-container">
-      <div class="footer-brand">
-        <a href="#hero" class="nav-logo">&lt;AKC /&gt;</a>
-        <p>Crafting digital experiences with code and creativity.</p>
+      <!-- 1. Main 4-Column Footer Grid -->
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-col footer-col-brand">
+          <a href="#hero" class="nav-logo footer-brand-logo" aria-label="Abinash Kumar Chaudhary home">
+            ABINASH<span class="nav-logo-dot">.</span>
+          </a>
+          <p class="footer-tagline">Full-Stack Developer &amp; BSc. CSIT student building clean, useful web experiences.</p>
+          <span class="availability-pill footer-status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="availability-label">Available for work</span>
+          </span>
+        </div>
+
+        <!-- Navigate -->
+        <nav class="footer-col" aria-label="Footer navigation">
+          <h3 class="footer-col-heading">Navigate</h3>
+          <ul class="footer-nav-list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#interests">Interests</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Connect -->
+        <div class="footer-col" role="region" aria-label="Connect links">
+          <h3 class="footer-col-heading">Connect</h3>
+          <ul class="footer-connect-list">
+            <li>
+              <a href="https://github.com/abinashchaudhary2007" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/" data-linkedin-footer target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/jaiz_abhi08" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.849.07 1.366.062 2.633.338 3.608 1.313.976.976 1.251 2.242 1.313 3.608.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.849c-.062 1.366-.338 2.633-1.313 3.608-.976.976-2.242 1.251-3.608 1.313-1.265.058-1.645.07-4.849.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.338-3.608-1.313-.976-.976-1.251-2.242-1.313-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.849c.062-1.366.338-2.633 1.313-3.608C4.522 2.501 5.788 2.226 7.154 2.163 8.419 2.105 8.799 2.163 12 2.163zm0-2.163C8.691 0 8.257.013 7.015.072 5.683.131 4.417.406 3.33 1.493 2.242 2.581 1.967 3.847 1.908 5.179.849 6.42.836 6.853.836 12c0 5.147.013 5.58.072 6.821.059 1.332.334 2.598 1.422 3.686 1.087 1.087 2.353 1.362 3.685 1.421 1.241.059 1.675.072 6.822.072s5.58-.013 6.821-.072c1.332-.059 2.598-.334 3.686-1.421 1.087-1.088 1.362-2.354 1.421-3.686.059-1.241.072-1.675.072-6.822s-.013-5.58-.072-6.821c-.059-1.332-.334-2.598-1.421-3.686C20.418.406 19.152.131 17.82.072 16.579.013 16.145 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 1-2.879 0 1.44 1.44 0 0 1 2.879 0z"/></svg>
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:abinashchaudhary2007@gmail.com" aria-label="Send an email">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Email</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Based in -->
+        <div class="footer-col footer-col-location" role="region" aria-label="Location and local time">
+          <h3 class="footer-col-heading">Based in</h3>
+          <p class="footer-location-name">Kathmandu, Nepal</p>
+          <p class="footer-location-time">
+            <span class="footer-clock-dot" aria-hidden="true"></span>
+            <time id="footer-kathmandu-time" data-kathmandu-time aria-label="Current local time in Kathmandu">--:-- NPT</time>
+          </p>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+
+      <!-- 3. Giant Wordmark Signature -->
+      <div class="footer-signature" aria-hidden="true">
+        <span class="footer-wordmark">ABINASH</span><span class="footer-wordmark-dot"></span>
       </div>
-      <div class="footer-social">
-        <a href="https://github.com/abinashchaudhary2007" aria-label="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-          </svg>
-        </a>
-        <a href="#" aria-label="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-          </svg>
-        </a>
-        <a href="#" aria-label="Facebook">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-          </svg>
-        </a>
-        <a href="https://www.instagram.com/jaiz_abhi08?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-          aria-label="Instagram">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.205.63c-.696.297-1.286.703-1.855 1.272-.57.569-.975 1.159-1.272 1.855-.297.7-.498 1.57-.557 2.848C.015 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.848.297.697.702 1.286 1.272 1.855.569.569 1.159.975 1.855 1.272.3.128 1.17.33 2.448.39 1.28.06 1.687.075 4.947.075s3.668-.015 4.947-.072c1.277-.06 2.148-.261 2.848-.558.697-.297 1.286-.703 1.855-1.272.569-.569.975-1.159 1.272-1.855.297-.7.498-1.57.557-2.848.06-1.28.074-1.687.074-4.947s-.015-3.667-.072-4.947c-.06-1.277-.261-2.148-.558-2.848-.297-.697-.703-1.286-1.272-1.855-.569-.569-1.159-.975-1.855-1.272-.3-.128-1.17-.33-2.448-.39C15.667.015 15.26 0 12 0zm0 2.16c3.203 0 3.585.009 4.849.070 1.171.053 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.061 1.264.07 1.646.07 4.849s-.009 3.585-.070 4.849c-.053 1.171-.249 1.805-.415 2.227-.217.562-.477.96-.896 1.382-.42.419-.819.679-1.381.896-.422.164-1.057.36-2.227.413-1.264.061-1.646.07-4.849.07s-3.585-.009-4.849-.070c-1.171-.053-1.805-.249-2.227-.415-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.061-1.264-.07-1.646-.07-4.849s.009-3.585.070-4.849c.053-1.171.249-1.805.415-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.264-.061 1.646-.07 4.849-.07zm0 3.678c-3.405 0-6.162 2.756-6.162 6.162 0 3.405 2.756 6.162 6.162 6.162 3.405 0 6.162-2.756 6.162-6.162 0-3.405-2.756-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-          </svg>
-        </a>
+
+      <!-- 4. Bottom Bar -->
+      <div class="footer-divider" aria-hidden="true"></div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span id="current-year">2026</span> Abinash Kumar Chaudhary. All rights reserved.</p>
+        <p class="footer-credit">Designed &amp; built by Abinash</p>
+        <button type="button" id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+          <span>Back to top</span>
+          <svg class="back-to-top-arrow" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
       </div>
-      <p class="footer-copyright">&copy; 2024 Abinash Kumar Chaudhary. All rights reserved.</p>
     </div>
   </footer>
 
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Certificate Preview Modal -->
+  <div id="certificate-modal" class="cert-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div id="cert-modal-backdrop" class="cert-modal-backdrop"></div>
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-header">
+        <div class="cert-modal-title-group">
+          <div id="cert-modal-icon" class="cert-modal-icon"></div>
+          <div>
+            <h3 id="cert-modal-title">Certificate</h3>
+            <p id="cert-modal-subtitle"></p>
+          </div>
+        </div>
+        <button id="cert-modal-close" class="cert-modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="cert-modal-preview" class="cert-modal-preview"></div>
+      <div class="cert-modal-footer">
+        <span id="cert-modal-date"></span>
+        <a id="cert-modal-action-btn" href="#" target="_blank" rel="noreferrer" class="btn-solid hidden">Open Credential ↗</a>
+      </div>
+    </div>
+  </div>
+
   <!-- AI Portfolio Assistant -->
   <div id="ai-assistant-container">
-    <button id="ai-assistant-toggle" class="ai-assistant-btn" aria-label="Open AI Assistant">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button id="ai-assistant-toggle" class="ai-assistant-btn" type="button" aria-label="Open AI Assistant" aria-expanded="false" aria-controls="ai-assistant-chat">
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
       </svg>
     </button>
 
-    <div id="ai-assistant-chat" class="ai-assistant-chat hidden">
+    <div id="ai-assistant-chat" class="ai-assistant-chat hidden" role="dialog" aria-modal="false" aria-labelledby="chat-title">
       <div class="chat-header">
         <div class="chat-header-info">
-          <span class="chat-header-avatar">🤖</span>
+          <span class="chat-header-avatar" aria-hidden="true">AI</span>
           <div>
-            <h4>Abinash's Assistant</h4>
-            <span class="chat-status">Online</span>
+            <h4 id="chat-title">Abinash's Assistant</h4>
+            <span class="chat-status availability-label">Available for work</span>
           </div>
         </div>
-        <button id="chat-close-btn" class="chat-close-btn" aria-label="Close Chat">&times;</button>
+        <button id="chat-close-btn" class="chat-close-btn" type="button" aria-label="Close Chat">&times;</button>
       </div>
-      <div id="chat-messages" class="chat-messages">
-        <!-- Messages will load dynamically here -->
-      </div>
-      <div id="chat-suggestions" class="chat-suggestions">
-        <!-- Suggestion pills will load here -->
-      </div>
+      <div id="chat-messages" class="chat-messages" aria-live="polite" aria-relevant="additions"></div>
+      <div id="chat-suggestions" class="chat-suggestions"></div>
       <form id="chat-input-form" class="chat-input-form">
-        <input type="text" id="chat-input" placeholder="Ask me anything..." required autocomplete="off" />
+        <input type="text" id="chat-input" placeholder="Ask me anything..." required autocomplete="off" aria-label="Message to Abinash's assistant" />
         <button type="submit" aria-label="Send message">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="22" y1="2" x2="11" y2="13"></line>
             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
           </svg>

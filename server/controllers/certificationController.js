@@ -2,41 +2,6 @@ import { supabase } from '../config/db.js';
 import { getFallbackStore, isFallbackMode, seedFallbackData } from '../utils/fallbackStore.js';
 import { uploadToSupabase } from '../utils/uploadToSupabase.js';
 
-const DEFAULT_CERTIFICATIONS = [
-  {
-    title: 'Hackathon experienced',
-    subtitle: '3+ Hackathon participation 2026',
-    issue_date: '2026',
-    icon: 'star',
-    credential_url: '',
-    display_order: 1
-  },
-  {
-    title: 'Web Development',
-    subtitle: 'Certified Full-Stack Developer',
-    issue_date: '2026',
-    icon: 'layout',
-    credential_url: '',
-    display_order: 2
-  },
-  {
-    title: 'Problem Solving',
-    subtitle: 'Competitive Programming Finalist',
-    issue_date: '2026',
-    icon: 'award',
-    credential_url: '',
-    display_order: 3
-  },
-  {
-    title: 'CS Fundamentals',
-    subtitle: 'Data Structures & Algorithms Certified',
-    issue_date: '2026',
-    icon: 'book',
-    credential_url: '',
-    display_order: 4
-  }
-];
-
 const mapRow = (row, index = 0) => {
   if (!row) return null;
   const rawOrder = row.display_order ?? row.order;
@@ -161,21 +126,6 @@ export const getCertifications = async (req, res, next) => {
       const list = getFallbackStore().certifications || [];
       list.sort((a, b) => (a.order || 1) - (b.order || 1));
       return res.json(list);
-    }
-
-    // Auto-seed ONLY if table is completely empty
-    if (!data || data.length === 0) {
-      try {
-        const { data: seeded, error: seedErr } = await supabase
-          .from('certifications')
-          .insert(DEFAULT_CERTIFICATIONS)
-          .select();
-        if (!seedErr && seeded && seeded.length) {
-          data = seeded;
-        }
-      } catch (err) {
-        console.warn('Auto-seed missing certifications error:', err.message);
-      }
     }
 
     const mapped = (data || []).map((row, idx) => mapRow(row, idx));

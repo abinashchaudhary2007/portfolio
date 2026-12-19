@@ -1,55 +1,79 @@
+import { portfolioData } from '../../src/data/portfolio.js';
+
 /**
  * Centralized Portfolio Knowledge Base
  * Contains structured information about Abinash Kumar Chaudhary
  * This is injected into the AI system prompt for context
  */
 
+const normalize = (value) => String(value || '').trim().toLowerCase();
+const validWebUrl = (value) => {
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
+};
+const mergeByName = (defaults, runtimeRecords, key) => {
+  const records = new Map(defaults.map((record) => [normalize(record[key]), record]));
+  runtimeRecords.forEach((record) => {
+    const id = normalize(record[key]);
+    if (!id) return;
+    records.set(id, { ...records.get(id), ...record });
+  });
+  return [...records.values()];
+};
+
 export const getPortfolioData = (settings = {}, projects = [], skills = [], faqs = []) => {
-  // Merge with defaults if not provided
+  const profile = portfolioData.profile;
   const defaults = {
-    name: 'Abinash Kumar Chaudhary',
-    title: 'Full-Stack Developer',
-    bio: 'Passionate full-stack developer specializing in MERN stack. Crafting elegant digital experiences with modern web technologies.',
-    email: settings.email || 'abinashchaudhary2007@gmail.com',
-    github: settings.github || 'https://github.com/abinashchaudhary2007',
-    linkedin: settings.linkedin || 'https://linkedin.com',
-    instagram: settings.socialLinks?.instagram || 'https://www.instagram.com/jaiz_abhi08',
-    location: 'Kathmandu, Nepal',
-    education: [
-      {
-        institution: 'Tribhuvan University',
-        degree: 'BSc. Computer Science and Information Technology (CSIT)',
-        status: 'Pursuing',
-      }
-    ],
-    experience: [
-      {
-        title: 'Full-Stack Developer',
-        description: 'Building web applications using modern JavaScript technologies',
-        duration: 'Present'
-      }
-    ],
-    services: [
-      'Full-Stack Web Development',
-      'React/Vue.js Frontend Development',
-      'Node.js Backend Development',
-      'MongoDB Database Design',
-      'REST API Development',
-      'Real-time Applications with Socket.io',
-      'UI/UX Implementation',
-      'Performance Optimization'
-    ],
-    availability: settings.availability_status || 'Available for freelance work and full-time opportunities',
-    resumeUrl: settings.resumeUrl || '/resume.pdf',
-    coreSkills: {
-      frontend: ['React.js', 'Vue.js', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'],
-      backend: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs'],
-      tools: ['Git', 'GitHub', 'VS Code', 'Postman', 'Figma'],
-      other: ['Socket.io', 'JWT Authentication', 'Responsive Design']
-    }
+    name: profile.name,
+    title: profile.title,
+    bio: profile.bio,
+    email: profile.email,
+    github: profile.github,
+    linkedin: profile.linkedin,
+    instagram: profile.instagram,
+    location: profile.location,
+    education: portfolioData.education,
+    experience: portfolioData.timeline,
+    services: [],
+    availability: profile.availability,
+    resumeUrl: profile.resumeUrl,
+    coreSkills: portfolioData.skills.reduce((grouped, skill) => {
+      const key = skill.category.toLowerCase();
+      grouped[key] = grouped[key] || [];
+      grouped[key].push(skill.name);
+      return grouped;
+    }, {})
   };
 
-  const mergedSettings = { ...defaults, ...settings };
+  const mergedSettings = {
+    ...defaults,
+    ...settings,
+    github: validWebUrl(settings.github) || defaults.github,
+    linkedin: validWebUrl(settings.linkedin),
+    instagram: validWebUrl(settings.socialLinks?.instagram || settings.instagram) || defaults.instagram,
+    availability: settings.availability || settings.availability_status || defaults.availability,
+    coreSkills: { ...defaults.coreSkills, ...(settings.coreSkills || {}) },
+  };
+  const runtimeProjects = projects.filter((project) => {
+    const repoUrl = validWebUrl(project.githubUrl);
+    const repoPath = repoUrl ? new URL(repoUrl).pathname.split('/').filter(Boolean) : [];
+    return !(['task manager app', 'dev cli toolkit'].includes(normalize(project.title)) && repoPath.length < 2);
+  });
+  const mergedProjects = mergeByName(portfolioData.projects, runtimeProjects, 'title')
+    .map((project) => {
+      const repoUrl = validWebUrl(project.githubUrl);
+      const repoPath = repoUrl ? new URL(repoUrl).pathname.split('/').filter(Boolean) : [];
+      return {
+        ...project,
+        githubUrl: repoPath.length >= 2 ? repoUrl : '',
+        liveUrl: validWebUrl(project.liveUrl),
+      };
+    });
+  const mergedSkills = mergeByName(portfolioData.skills, skills, 'name');
 
   // Build formatted portfolio context
   const portfolioContext = `
@@ -72,16 +96,13 @@ export const getPortfolioData = (settings = {}, projects = [], skills = [], faqs
 ${mergedSettings.education.map(edu => `- ${edu.degree} from ${edu.institution} (${edu.status})`).join('\n')}
 
 **Core Competencies:**
-Frontend: ${mergedSettings.coreSkills.frontend.join(', ')}
-Backend: ${mergedSettings.coreSkills.backend.join(', ')}
-Tools & Platforms: ${mergedSettings.coreSkills.tools.join(', ')}
-Other: ${mergedSettings.coreSkills.other.join(', ')}
+${Object.entries(mergedSettings.coreSkills).map(([category, items]) => `${category}: ${items.join(', ')}`).join('\n')}
 
 **Services Offered:**
 ${mergedSettings.services.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 
 **Recent Projects:**
-${projects.slice(0, 5).map(p => `
+${mergedProjects.map(p => `
 - **${p.title}**
   Description: ${p.description}
   Tech Stack: ${(p.techStack || []).join(', ')}
@@ -89,7 +110,7 @@ ${projects.slice(0, 5).map(p => `
   ${p.githubUrl ? `Code: ${p.githubUrl}` : ''}`).join('\n')}
 
 **Technical Skills:**
-${skills.slice(0, 15).map(s => `- ${s.name} (${s.category}): ${s.percentage}%`).join('\n')}
+${mergedSkills.map(s => `- ${s.name} (${s.category})`).join('\n')}
 
 **Frequently Asked Questions:**
 ${faqs.slice(0, 10).map(f => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n')}
@@ -98,8 +119,8 @@ ${faqs.slice(0, 10).map(f => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n')}
   return {
     portfolioContext,
     settings: mergedSettings,
-    projects,
-    skills,
+    projects: mergedProjects,
+    skills: mergedSkills,
     faqs
   };
 };

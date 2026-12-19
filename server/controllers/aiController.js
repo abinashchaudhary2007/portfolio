@@ -89,8 +89,16 @@ async function fetchPortfolioData() {
         supabase.from('ai_settings').select('*').eq('id', 1).single()
       ]);
 
-      projects = projectsRes.data || [];
-      skills = skillsRes.data || [];
+      projects = (projectsRes.data || []).map((project) => ({
+        ...project,
+        techStack: project.tech_stack || project.techStack || [],
+        githubUrl: project.github_url || project.githubUrl,
+        liveUrl: project.live_url || project.liveUrl,
+      }));
+      skills = (skillsRes.data || []).map((skill) => ({
+        ...skill,
+        category: skill.category || 'Tools',
+      }));
       settings = (settingsRes.data && settingsRes.data[0]) || {};
       faqs = faqsRes.data || [];
       if (aiSettingsRes.data) aiSettings = aiSettingsRes.data;
