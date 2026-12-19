@@ -92,52 +92,12 @@ export const portfolioData = {
   certificates: [], // TODO: add certificate image, issuer, and issue date for each verified certificate
   passions: [
     {
-      id: 'films',
-      title: 'Films',
+      id: 'cinematography',
+      title: 'Cinematography',
       description:
-        'Deep-diving into cinematic storytelling, visual direction, and screenplays. I appreciate complex narratives, editing techniques, and the art of modern film composition.',
+        'Deep-diving into cinematic storytelling, visual direction, and screenplays. I appreciate complex narratives, lighting, editing techniques, and modern film composition.',
       image: 'https://images.unsplash.com/photo-1754871814404-314d64e61d1e?auto=format&fit=crop&w=1200&q=80',
       alt: 'Vintage cinema film projector with reel and lens in moody lighting',
-    },
-    {
-      id: 'chess',
-      title: 'Chess',
-      description:
-        'Strategic thinking and pattern recognition on the board, skills that carry straight into how I solve problems in code.',
-      image: 'https://images.unsplash.com/photo-1619334358492-6977a4d4f643?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Chess pieces arranged on a dark chessboard with dramatic shallow depth of field',
-    },
-    {
-      id: 'building-design',
-      title: 'Building & Design',
-      description:
-        'Turning ideas into clean, usable interfaces and experimenting with new tools and frameworks in my free time.',
-      image: 'https://images.unsplash.com/photo-1781914476939-91a41b914899?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Minimal dark developer workspace with laptop and monitor displaying code',
-    },
-    {
-      id: 'reading',
-      title: 'Reading',
-      description:
-        'Books on technology, psychology and self-growth that shape how I think and work.',
-      image: 'https://images.unsplash.com/photo-1758272423676-21a8b4c5f0f7?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Cozy reading scene with a book and cup of coffee indoors',
-    },
-    {
-      id: 'cooking',
-      title: 'Cooking',
-      description:
-        'Experimenting in the kitchen, where creativity, timing and a bit of trial and error come together.',
-      image: 'https://images.unsplash.com/photo-1705917893080-f269fe053c43?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Chef cooking in a warm kitchen with a frying pan',
-    },
-    {
-      id: 'writing',
-      title: 'Writing',
-      description:
-        'Journaling and writing about what I learn to sharpen my thinking and share ideas.',
-      image: 'https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Open notebook with pens and pencils on a minimalist desk',
     },
     {
       id: 'photography',
@@ -146,6 +106,30 @@ export const portfolioData = {
         'Capturing everyday moments, light, and composition—training my eye for balance and detail that also shapes how I design interfaces.',
       image: 'https://images.unsplash.com/photo-1770365297537-1b95d6000492?auto=format&fit=crop&w=1200&q=80',
       alt: 'Close-up of a camera lens in dark lighting with subtle blue ambient tones',
+    },
+    {
+      id: 'standup-comedian',
+      title: 'Standup Comedian',
+      description:
+        'Observing everyday life, crafting sharp timing, and turning relatable moments into stories that make a room laugh.',
+      image: 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Stage microphone illuminated by a dramatic spotlight against a dark background',
+    },
+    {
+      id: 'content-writing',
+      title: 'Content Writing',
+      description:
+        'Writing clear, engaging stories and journaling about what I learn to sharpen my thinking and share ideas with others.',
+      image: 'https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Open notebook with pens and pencils on a minimalist desk',
+    },
+    {
+      id: 'sports',
+      title: 'Sports',
+      description:
+        'Staying energized through teamwork, discipline, and friendly competition—lessons that carry right back into building software.',
+      image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Floodlit sports stadium pitch at night with dramatic lighting',
     },
   ],
   claimsRequiringProof: [

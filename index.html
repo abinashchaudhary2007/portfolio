@@ -31,12 +31,15 @@
   <!-- Preload active hero portrait (swap to /images/hero-portrait.png once transparent PNG is added) -->
   <link rel="preload" as="image" href="/abinash-profile.jpg" fetchpriority="high" />
 
-  <!-- Prevent flash of wrong theme -->
+  <!-- Prevent flash of wrong theme (saved preference → system preference → dark) -->
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', t);
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
     })();
   </script>
