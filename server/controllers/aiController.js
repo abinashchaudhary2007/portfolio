@@ -351,19 +351,24 @@ export const getSettings = async (req, res, next) => {
       const store = getFallbackStore();
       aiSettings = store.aiSettings || aiSettings;
     } else {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('ai_settings')
         .select('*')
         .eq('id', 1)
         .single();
 
-      if (data) aiSettings = data;
+      if (!error && data) aiSettings = data;
     }
 
     return res.json(aiSettings);
   } catch (err) {
-    console.error('Error fetching AI settings:', err);
-    next(err);
+    console.warn('AI settings fallback used:', err.message);
+    return res.json({
+      enabled: true,
+      welcome_message: "Assistant is offline right now — feel free to email me at abinashchaudhary2007@gmail.com.",
+      suggested_questions: [],
+      availability_status: 'Offline'
+    });
   }
 };
 

@@ -4,8 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { Flip } from 'gsap/Flip';
 import Lenis from 'lenis';
-import { portfolioData, getPortfolioStats } from './data/portfolio.js';
+import { portfolioData, getPortfolioStats, RESUME_URL, RESUME_FILENAME } from './data/portfolio.js';
 import { initBackgroundOrbs } from './backgroundOrbs.js';
+import { getSkillIconSVG } from './techIcons.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
@@ -661,12 +662,21 @@ function playHeroIntro() {
 
   // 1.20 Right block role label clip-path from right + FULL-STACK / DEVELOPER mask reveal
   if (roleLabel) {
-    tl.fromTo(
-      roleLabel,
-      { clipPath: 'inset(0 0 0 100%)', opacity: 0 },
-      { clipPath: 'inset(0 0 0 0%)', opacity: 1, duration: 0.75 },
-      1.2
-    );
+    if (window.innerWidth < 768) {
+      tl.fromTo(
+        roleLabel,
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, clearProps: 'clipPath,transform' },
+        1.2
+      );
+    } else {
+      tl.fromTo(
+        roleLabel,
+        { clipPath: 'inset(0 0 0 100%)', opacity: 0 },
+        { clipPath: 'inset(0 0 0 0%)', opacity: 1, duration: 0.75, clearProps: 'clipPath' },
+        1.2
+      );
+    }
   }
   if (roleLines.length) {
     tl.fromTo(
@@ -747,7 +757,7 @@ function initSectionReveals() {
   const revealGroups = [
     '.credentials-strip',
     '.about-photo-frame',
-    '.about-subheading, .about-body, .detail-box, .about-cta',
+    '.about-subheading, .about-body, .about-edu-line, .about-highlight-item, .about-cta',
     '.skill-group-card',
     '.project-card',
     '.passions-gallery',
@@ -888,56 +898,44 @@ function initCounters() {
 // ==========================================================================
 // RENDERERS (SKILLS, MARQUEE, PROJECTS, EXPERIENCE, CERTS)
 // ==========================================================================
-const DEVICON_MAP = {
-  html5: 'devicon-html5-plain',
-  css3: 'devicon-css3-plain',
-  javascript: 'devicon-javascript-plain',
-  react: 'devicon-react-original',
-  vuejs: 'devicon-vuejs-plain',
-  tailwindcss: 'devicon-tailwindcss-original',
-  vitejs: 'devicon-vitejs-plain',
-  nodejs: 'devicon-nodejs-plain',
-  express: 'devicon-express-original',
-  mongodb: 'devicon-mongodb-plain',
-  mysql: 'devicon-mysql-plain',
-  git: 'devicon-git-plain',
-  github: 'devicon-github-original',
-  vscode: 'devicon-vscode-plain',
-  postman: 'devicon-postman-plain',
-  figma: 'devicon-figma-plain',
-  vercel: 'devicon-vercel-original',
-  socketio: 'devicon-socketio-original',
-};
-
-function getSkillIconClass(skill) {
-  const key = (skill.icon || skill.name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (DEVICON_MAP[key]) return DEVICON_MAP[key];
-  if (key.includes('react')) return 'devicon-react-original';
-  if (key.includes('node')) return 'devicon-nodejs-plain';
-  if (key.includes('mongo')) return 'devicon-mongodb-plain';
-  if (key.includes('vue')) return 'devicon-vuejs-plain';
-  if (key.includes('tailwind')) return 'devicon-tailwindcss-original';
-  if (key.includes('typescript')) return 'devicon-typescript-plain';
-  if (key.includes('python')) return 'devicon-python-plain';
-  if (key.includes('express')) return 'devicon-express-original';
-  if (key.includes('next')) return 'devicon-nextjs-plain';
-  if (key.includes('postgres')) return 'devicon-postgresql-plain';
-  return '';
-}
-
 function renderMarquee(skills) {
   const track = document.getElementById('tech-marquee-track');
   if (!track || !skills.length) return;
 
   const chipsHtml = skills
-    .map((skill) => {
-      const iconClass = getSkillIconClass(skill);
-      return `<span class="marquee-item">${iconClass ? `<i class="${iconClass}" aria-hidden="true"></i>` : ''}<span>${escapeHTML(skill.name)}</span></span>`;
-    })
+    .map((skill) => `<span class="marquee-item">${getSkillIconSVG(skill)}<span>${escapeHTML(skill.name)}</span></span>`)
     .join('');
 
   // Duplicate for seamless infinite loop
   track.innerHTML = chipsHtml + chipsHtml;
+}
+
+const ABOUT_ICONS = {
+  target:
+    '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  rocket:
+    '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+  layers:
+    '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+};
+
+function renderAboutHighlights(highlights) {
+  const list = document.getElementById('about-highlights');
+  if (!list || !Array.isArray(highlights) || !highlights.length) return;
+
+  list.innerHTML = highlights
+    .map(
+      (item) => `
+        <li class="about-highlight-item">
+          <span class="about-highlight-icon">${ABOUT_ICONS[item.icon] || ABOUT_ICONS.target}</span>
+          <div class="about-highlight-body">
+            <strong>${escapeHTML(item.title || '')}</strong>
+            <span>${escapeHTML(item.text || '')}</span>
+          </div>
+        </li>
+      `
+    )
+    .join('');
 }
 
 function renderSkills(skills) {
@@ -969,15 +967,14 @@ function renderSkills(skills) {
           </div>
           <div class="skill-chips">
             ${list
-              .map((skill) => {
-                const iconClass = getSkillIconClass(skill);
-                return `
+              .map(
+                (skill) => `
                   <span class="skill-chip">
-                    ${iconClass ? `<i class="${iconClass}" aria-hidden="true"></i>` : ''}
+                    ${getSkillIconSVG(skill)}
                     <span>${escapeHTML(skill.name)}</span>
                   </span>
-                `;
-              })
+                `
+              )
               .join('')}
           </div>
         </article>
@@ -1000,33 +997,58 @@ function getProjectCategory(project) {
   return 'tool';
 }
 
+function isPlaceholderProject(project) {
+  return String(project?.title || '').trim().startsWith('[');
+}
+
+function getProjectInitials(title) {
+  const clean = String(title || 'P').replace(/[\[\]]/g, '').trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  return clean.slice(0, 2).toUpperCase() || 'PR';
+}
+
+function getVisibleProjects(projects) {
+  const placeholders = projects.filter(isPlaceholderProject);
+  if (import.meta.env.DEV && placeholders.length) {
+    console.warn(
+      '[portfolio] Placeholder project(s) detected (hidden in production builds):',
+      placeholders.map((p) => p.title)
+    );
+  }
+  return import.meta.env.PROD
+    ? projects.filter((p) => !isPlaceholderProject(p))
+    : projects;
+}
+
 function renderProjects(projects) {
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
 
-  const list = projects.length ? projects : portfolioData.projects;
+  const list = getVisibleProjects(projects.length ? projects : portfolioData.projects);
 
   grid.innerHTML = list
     .map((project) => {
       const cat = getProjectCategory(project);
       const title = escapeHTML(project.title || 'Project');
       const desc = escapeHTML(project.description || '');
+      const roleText = project.role ? escapeHTML(project.role) : '';
       const tech = (project.techStack || []).map((t) => `<span>${escapeHTML(t)}</span>`).join('');
       const liveUrl = safeUrl(project.liveUrl);
       const githubUrl = safeUrl(project.githubUrl);
       const imgUrl = safeUrl(project.image);
-      const useImg = imgUrl && !imgUrl.endsWith('/projects/portfolio.webp');
+      const initials = escapeHTML(getProjectInitials(project.title));
+      const isMissingPlaceholder = isPlaceholderProject(project) && imgUrl.includes('project-slug');
 
       return `
         <article class="project-card" data-category="${escapeHTML(cat)}">
           <div class="project-media">
             <div class="project-fallback" aria-hidden="true">
-              <span class="project-fallback-cat">${escapeHTML(cat)}</span>
-              <strong class="project-fallback-title">${title}</strong>
+              <span class="project-fallback-initials">${initials}</span>
             </div>
             ${
-              useImg
-                ? `<img src="${escapeHTML(imgUrl)}" alt="${title} preview" loading="lazy" decoding="async" onerror="this.remove()" />`
+              imgUrl && !isMissingPlaceholder
+                ? `<img src="${escapeHTML(imgUrl)}" alt="Screenshot of ${title}" loading="lazy" decoding="async" onerror="this.remove()" />`
                 : ''
             }
           </div>
@@ -1036,24 +1058,37 @@ function renderProjects(projects) {
             </div>
             <h3 class="project-title">${title}</h3>
             <p class="project-desc">${desc}</p>
+            ${
+              roleText
+                ? `<p class="project-role">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+                    <span>${roleText}</span>
+                  </p>`
+                : ''
+            }
             <div class="project-tech">${tech}</div>
-            <div class="project-actions">
-              ${
-                liveUrl
-                  ? `<a href="${escapeHTML(liveUrl)}" class="project-action-btn is-primary" target="_blank" rel="noopener noreferrer">
-                      <span>Live</span>
-                      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    </a>`
-                  : ''
-              }
-              ${
-                githubUrl
-                  ? `<a href="${escapeHTML(githubUrl)}" class="project-action-btn" target="_blank" rel="noopener noreferrer">
-                      <span>GitHub</span>
-                    </a>`
-                  : ''
-              }
-            </div>
+            ${
+              liveUrl || githubUrl
+                ? `<div class="project-actions">
+                    ${
+                      liveUrl
+                        ? `<a href="${escapeHTML(liveUrl)}" class="project-action-btn is-primary" target="_blank" rel="noopener noreferrer">
+                            <span>Live</span>
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                          </a>`
+                        : ''
+                    }
+                    ${
+                      githubUrl
+                        ? `<a href="${escapeHTML(githubUrl)}" class="project-action-btn" target="_blank" rel="noopener noreferrer">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            <span>GitHub</span>
+                          </a>`
+                        : ''
+                    }
+                  </div>`
+                : ''
+            }
           </div>
         </article>
       `;
@@ -1062,6 +1097,7 @@ function renderProjects(projects) {
 
   initProjectFilters();
   initProjectCardEffects();
+  return list;
 }
 
 function initProjectFilters() {
@@ -1070,6 +1106,24 @@ function initProjectFilters() {
   const btns = Array.from(document.querySelectorAll('.filter-btn'));
   const cards = Array.from(document.querySelectorAll('.project-card'));
   if (!filterBar || !btns.length) return;
+
+  // Hide empty category tabs (keep "All" always visible)
+  const availableCategories = new Set(cards.map((c) => c.dataset.category));
+  btns.forEach((btn) => {
+    const filter = btn.dataset.filter || 'all';
+    const isEmpty = filter !== 'all' && !availableCategories.has(filter);
+    btn.classList.toggle('is-empty', isEmpty);
+    if (isEmpty && btn.classList.contains('is-active')) {
+      btn.classList.remove('is-active');
+      btn.setAttribute('aria-selected', 'false');
+    }
+  });
+
+  if (!btns.some((b) => b.classList.contains('is-active') && !b.classList.contains('is-empty'))) {
+    const allBtn = btns.find((b) => b.dataset.filter === 'all') || btns[0];
+    allBtn.classList.add('is-active');
+    allBtn.setAttribute('aria-selected', 'true');
+  }
 
   const moveIndicator = (btn, immediate = false) => {
     if (!indicator || !btn) return;
@@ -1362,7 +1416,7 @@ function renderPassions(passions) {
           aria-expanded="${isActive ? 'true' : 'false'}"
           data-passion-index="${idx}"
         >
-          ${imgUrl ? `<img class="passion-card-img" src="${escapeHTML(imgUrl)}" alt="${alt}" loading="lazy" decoding="async" onerror="this.style.opacity='0'" />` : ''}
+          ${imgUrl ? `<img class="passion-card-img" src="${escapeHTML(imgUrl)}" alt="${alt}" width="1200" height="800" loading="lazy" decoding="async" onerror="this.style.opacity='0'" />` : ''}
           <span class="passion-card-overlay" aria-hidden="true"></span>
           <span class="passion-card-content">
             <span class="passion-card-title">${title}</span>
@@ -1395,12 +1449,17 @@ function renderPassions(passions) {
 
 async function loadPortfolioData() {
   // 1. Render immediately from verified local defaults (zero blank flash)
+  renderAboutHighlights(portfolioData.aboutHighlights);
   renderSkills(portfolioData.skills);
-  renderProjects(portfolioData.projects);
+  const initialVisibleProjects = renderProjects(portfolioData.projects) || [];
   renderExperiences(portfolioData.timeline);
   renderCertifications(portfolioData.certificates);
   renderPassions(portfolioData.passions);
-  setStatCounts(getPortfolioStats(portfolioData));
+  setStatCounts(getPortfolioStats({
+    projects: initialVisibleProjects,
+    skills: portfolioData.skills,
+    timeline: portfolioData.timeline,
+  }));
   initCounters();
   initSectionReveals();
 
@@ -1419,20 +1478,16 @@ async function loadPortfolioData() {
     const mergedSkills = Array.isArray(skills) && skills.length
       ? mergeByKey(portfolioData.skills, skills, 'name')
       : portfolioData.skills;
-    const mergedProjects = Array.isArray(projects) && projects.length
-      ? mergeByKey(portfolioData.projects, projects, 'title')
-      : portfolioData.projects;
     const mergedExperiences = Array.isArray(experiences) && experiences.length
       ? mergeByKey(portfolioData.timeline, experiences, 'title')
       : portfolioData.timeline;
 
     if (mergedSkills !== portfolioData.skills) renderSkills(mergedSkills);
-    if (mergedProjects !== portfolioData.projects) renderProjects(mergedProjects);
     if (mergedExperiences !== portfolioData.timeline) renderExperiences(mergedExperiences);
     if (Array.isArray(certs) && certs.length) renderCertifications(certs);
 
     setStatCounts(getPortfolioStats({
-      projects: mergedProjects,
+      projects: initialVisibleProjects,
       skills: mergedSkills,
       timeline: mergedExperiences,
     }));
@@ -1635,8 +1690,22 @@ function trackVisit(page) {
   }
 }
 
+function syncResumeLinks() {
+  document.querySelectorAll('[data-resume-link]').forEach((link) => {
+    link.setAttribute('href', RESUME_URL);
+    if (link.dataset.resumeLink === 'download') {
+      link.setAttribute('download', RESUME_FILENAME);
+      link.removeAttribute('target');
+    } else {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    }
+  });
+}
+
 function bindResumeTracking() {
-  document.querySelectorAll('a[href="/resume.pdf"]').forEach((link) => {
+  syncResumeLinks();
+  document.querySelectorAll('[data-resume-link]').forEach((link) => {
     link.addEventListener('click', () => {
       fetch('/api/analytics/track', {
         method: 'POST',
@@ -1651,6 +1720,58 @@ function bindResumeTracking() {
       }).catch(() => {});
     });
   });
+}
+
+function initMobileChatVisibility() {
+  const container = document.getElementById('ai-assistant-container');
+  const hero = document.getElementById('hero');
+  const contactForm = document.getElementById('contact-form');
+  if (!container) return;
+
+  let overHero = true;
+  let typingInContact = false;
+
+  const update = () => {
+    container.classList.toggle('is-hidden-mobile', overHero || typingInContact);
+  };
+
+  if (hero) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        overHero = entries[0]?.isIntersecting ?? false;
+        update();
+      },
+      { threshold: 0.2 }
+    );
+    heroObserver.observe(hero);
+    cleanupListeners.push(() => heroObserver.disconnect());
+  } else {
+    overHero = false;
+  }
+
+  if (contactForm) {
+    const onFocusIn = (e) => {
+      if (e.target.matches('input, textarea')) {
+        typingInContact = true;
+        update();
+      }
+    };
+    const onFocusOut = () => {
+      setTimeout(() => {
+        const active = document.activeElement;
+        typingInContact = Boolean(active && contactForm.contains(active) && active.matches('input, textarea'));
+        update();
+      }, 60);
+    };
+    contactForm.addEventListener('focusin', onFocusIn);
+    contactForm.addEventListener('focusout', onFocusOut);
+    cleanupListeners.push(() => {
+      contactForm.removeEventListener('focusin', onFocusIn);
+      contactForm.removeEventListener('focusout', onFocusOut);
+    });
+  }
+
+  update();
 }
 
 // ==========================================================================
@@ -1791,15 +1912,15 @@ async function initAIChatbot() {
         conversationHistory.push({ role: 'model', text: data.reply });
       } else {
         const bubble = document.createElement('div');
-        bubble.className = 'chat-bubble bot error-message';
-        bubble.textContent = data.message || 'Assistant is unavailable right now.';
+        bubble.className = 'chat-bubble bot';
+        bubble.innerHTML = `<div class="message-content">Assistant is offline right now — feel free to <a href="mailto:${escapeHTML(portfolioData.profile.email)}">email me instead</a>.</div>`;
         messagesList.appendChild(bubble);
       }
     } catch {
       hideTyping();
       const bubble = document.createElement('div');
-      bubble.className = 'chat-bubble bot error-message';
-      bubble.textContent = 'Connection error. Please try again later.';
+      bubble.className = 'chat-bubble bot';
+      bubble.innerHTML = `<div class="message-content">Assistant is offline right now — feel free to <a href="mailto:${escapeHTML(portfolioData.profile.email)}">email me instead</a>.</div>`;
       messagesList.appendChild(bubble);
     } finally {
       waiting = false;
@@ -1825,6 +1946,7 @@ bindResumeTracking();
 loadPortfolioData();
 trackVisit(window.location.pathname || '/');
 initAIChatbot();
+initMobileChatVisibility();
 waitForFontsThenIntro();
 
 window.addEventListener('beforeunload', () => {

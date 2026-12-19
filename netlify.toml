@@ -21,6 +21,7 @@
   from = "/*"
   to = "/index.html"
   status = 200
+  force = false
 
 [context.production.environment]
   NODE_ENV = "production"

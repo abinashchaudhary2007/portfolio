@@ -1,3 +1,6 @@
+export const RESUME_URL = '/resume.pdf'; // TODO: place your PDF at public/resume.pdf
+export const RESUME_FILENAME = 'Abinash-Kumar-Chaudhary-Resume.pdf';
+
 export const portfolioData = {
   profile: {
     name: 'Abinash Kumar Chaudhary',
@@ -10,11 +13,28 @@ export const portfolioData = {
     instagram: 'https://www.instagram.com/jaiz_abhi08',
     facebook: '', // TODO: add Facebook URL if it should be shown
     availability: 'Available for work',
-    resumeUrl: '/resume.pdf', // TODO: add public/resume.pdf
-    photo: '/abinash-profile.jpg',
+    resumeUrl: RESUME_URL,
+    photo: '/abinash-profile.webp',
     currentFocus: 'Building useful web experiences',
     currentlyLearning: 'Modern JavaScript and full-stack development',
   },
+  aboutHighlights: [
+    {
+      icon: 'target',
+      title: 'Build for real problems',
+      text: 'I start from a real need in Nepal, like legal aid, and build backwards.',
+    },
+    {
+      icon: 'rocket',
+      title: 'Learn by shipping',
+      text: 'Hackathons and side projects are how I learn fastest.',
+    },
+    {
+      icon: 'layers',
+      title: 'Clean and simple',
+      text: 'I care about code and interfaces that are easy to use and maintain.',
+    },
+  ],
   education: [
     {
       institution: 'Tribhuvan University',
@@ -29,23 +49,12 @@ export const portfolioData = {
       category: 'fullstack',
       description:
         'A legal aid platform connecting citizens with legal resources, featuring AI-powered document analysis and lawyer matching.',
+      role: 'Role: Built the AI document analysis and lawyer-matching flow.',
       techStack: ['React', 'Node.js', 'MongoDB', 'Express'],
-      image: '/images/nyaya-mitra.jpeg',
+      image: '/images/nyaya-mitra.jpeg', // TODO: replace with /projects/nyaya-mitra.webp when ready
       liveUrl: 'https://anthropicaah-nyayamitra.vercel.app/',
       githubUrl: '', // TODO: add the Nyaya Mitra repository URL
       featured: true,
-    },
-    {
-      id: 'portfolio-website',
-      title: 'Portfolio Website',
-      category: 'frontend',
-      description:
-        'A personal portfolio built with vanilla JavaScript and Vite, with responsive layouts, theme switching, and a connected Express API.',
-      techStack: ['HTML5', 'CSS3', 'JavaScript', 'Vite'],
-      image: '/images/portfolio.webp', // Fallback gradient card renders until screenshot is added
-      liveUrl: 'https://www.chaudharyabinash.com.np/',
-      githubUrl: '', // TODO: add this portfolio's repository URL
-      featured: false,
     },
   ],
   // TODO: Publish Task Manager App only after its verified repo/live URL are supplied.
@@ -96,7 +105,7 @@ export const portfolioData = {
       title: 'Cinematography',
       description:
         'Deep-diving into cinematic storytelling, visual direction, and screenplays. I appreciate complex narratives, lighting, editing techniques, and modern film composition.',
-      image: 'https://images.unsplash.com/photo-1754871814404-314d64e61d1e?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/interests/cinematography.webp',
       alt: 'Vintage cinema film projector with reel and lens in moody lighting',
     },
     {
@@ -104,7 +113,7 @@ export const portfolioData = {
       title: 'Photography',
       description:
         'Capturing everyday moments, light, and composition—training my eye for balance and detail that also shapes how I design interfaces.',
-      image: 'https://images.unsplash.com/photo-1770365297537-1b95d6000492?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/interests/photography.webp',
       alt: 'Close-up of a camera lens in dark lighting with subtle blue ambient tones',
     },
     {
@@ -112,7 +121,7 @@ export const portfolioData = {
       title: 'Standup Comedian',
       description:
         'Observing everyday life, crafting sharp timing, and turning relatable moments into stories that make a room laugh.',
-      image: 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/interests/standup-comedian.webp',
       alt: 'Stage microphone illuminated by a dramatic spotlight against a dark background',
     },
     {
@@ -120,7 +129,7 @@ export const portfolioData = {
       title: 'Content Writing',
       description:
         'Writing clear, engaging stories and journaling about what I learn to sharpen my thinking and share ideas with others.',
-      image: 'https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/interests/content-writing.webp',
       alt: 'Open notebook with pens and pencils on a minimalist desk',
     },
     {
@@ -128,7 +137,7 @@ export const portfolioData = {
       title: 'Sports',
       description:
         'Staying energized through teamwork, discipline, and friendly competition—lessons that carry right back into building software.',
-      image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/interests/sports.webp',
       alt: 'Floodlit sports stadium pitch at night with dramatic lighting',
     },
   ],

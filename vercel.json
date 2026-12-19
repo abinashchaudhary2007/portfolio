@@ -11,7 +11,7 @@
       "destination": "/admin.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|admin|.*\\.(?:pdf|png|jpe?g|webp|svg|xml|txt|ico|woff2?|css|js|json|map)$).*)",
       "destination": "/index.html"
     }
   ]

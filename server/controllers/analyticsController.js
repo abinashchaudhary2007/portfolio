@@ -100,11 +100,15 @@ export const trackVisit = async (req, res, next) => {
         .select()
         .single();
 
-      if (insertError) throw insertError;
+      if (insertError) {
+        console.warn('Analytics insert skipped:', insertError.message);
+        return res.json({ status: 'skipped' });
+      }
       return res.status(201).json({ status: 'success', record });
     }
   } catch (err) {
-    next(err);
+    console.warn('Analytics tracking skipped:', err.message);
+    return res.json({ status: 'skipped' });
   }
 };
 
