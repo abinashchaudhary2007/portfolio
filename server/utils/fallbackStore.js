@@ -34,10 +34,14 @@ export const getFallbackStore = () => fallbackStore;
 
 export const seedFallbackData = async () => {
   if (!fallbackStore.admin) {
-    fallbackStore.admin = {
-      username: 'admin',
-      password: await bcrypt.hash('admin123', 10),
-    };
+    const adminUsername = process.env.ADMIN_USERNAME?.trim();
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (adminUsername && adminPassword) {
+      fallbackStore.admin = {
+        username: adminUsername,
+        password: await bcrypt.hash(adminPassword, 10),
+      };
+    }
   }
 
   if (!fallbackStore.settings) {

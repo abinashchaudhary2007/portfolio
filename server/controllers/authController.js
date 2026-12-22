@@ -24,14 +24,22 @@ export const loginAdmin = async (req, res, next) => {
       return res.status(400).json({ message: 'Username and password are required' });
     }
 
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      return res.status(503).json({ message: 'Authentication is not configured.' });
+    }
+
     if (isFallbackMode()) {
       await seedFallbackData();
       const admin = getFallbackStore().admin;
+      if (!admin) {
+        return res.status(503).json({ message: 'Admin login is not configured.' });
+      }
       const isMatch = await bcrypt.compare(password, admin.password);
       if (username !== admin.username || !isMatch) {
         return res.status(401).json({ message: 'Invalid credentials' });
       }
-      const token = jwt.sign({ username: admin.username }, process.env.JWT_SECRET || 'dev-secret', { expiresIn: '7d' });
+      const token = jwt.sign({ username: admin.username }, jwtSecret, { expiresIn: '7d' });
       return res.json({ token, admin: { username: admin.username } });
     }
 
@@ -53,7 +61,7 @@ export const loginAdmin = async (req, res, next) => {
         return res.status(401).json({ message: 'Invalid credentials' });
       }
 
-      const token = jwt.sign({ id: admin.id, username: admin.username }, process.env.JWT_SECRET || 'dev-secret', { expiresIn: '7d' });
+      const token = jwt.sign({ id: admin.id, username: admin.username }, jwtSecret, { expiresIn: '7d' });
       return res.json({ token, admin: { username: admin.username } });
     } catch (error) {
       if (isDatabaseUnavailableError(error)) {
@@ -61,11 +69,14 @@ export const loginAdmin = async (req, res, next) => {
         setFallbackMode(true);
         await seedFallbackData();
         const admin = getFallbackStore().admin;
+        if (!admin) {
+          return res.status(503).json({ message: 'Admin login is not configured.' });
+        }
         const isMatch = await bcrypt.compare(password, admin.password);
         if (username !== admin.username || !isMatch) {
           return res.status(401).json({ message: 'Invalid credentials' });
         }
-        const token = jwt.sign({ username: admin.username }, process.env.JWT_SECRET || 'dev-secret', { expiresIn: '7d' });
+        const token = jwt.sign({ username: admin.username }, jwtSecret, { expiresIn: '7d' });
         return res.json({ token, admin: { username: admin.username } });
       }
       throw error;
@@ -191,30 +202,37 @@ export const seedAdmin = async () => {
     return;
   }
 
+  const adminUsername = process.env.ADMIN_USERNAME?.trim();
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminUsername || !adminPassword) {
+    console.warn('ADMIN_USERNAME or ADMIN_PASSWORD not set. Skipping admin seeding.');
+    return;
+  }
+
   try {
     const { data: existing, error } = await supabase
       .from('admins')
       .select('id')
-      .eq('username', 'admin')
+      .eq('username', adminUsername)
       .maybeSingle();
 
     if (error) throw error;
     if (existing) return;
 
-    const hashedPassword = await bcrypt.hash('admin123', 10);
+    const hashedPassword = await bcrypt.hash(adminPassword, 10);
     const { error: insertError } = await supabase
       .from('admins')
-      .insert({ username: 'admin', password: hashedPassword });
+      .insert({ username: adminUsername, password: hashedPassword });
 
     if (insertError) throw insertError;
-    console.log('Seeded default admin user successfully.');
+    console.log('Seeded admin user successfully.');
   } catch (error) {
     if (isDatabaseUnavailableError(error)) {
       console.warn('Supabase database unavailable during seeding. Falling back to in-memory.');
       setFallbackMode(true);
       await seedFallbackData();
     } else {
-      console.error('Error seeding default admin:', error.message);
+      console.error('Error seeding admin:', error.message);
     }
   }
 };

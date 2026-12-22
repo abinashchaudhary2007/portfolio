@@ -1024,6 +1024,7 @@ function setStatCounts(stats) {
     const nextVal = values[idx];
     el.dataset.count = String(nextVal);
     if (el.dataset.counted === 'true') {
+      gsap.killTweensOf(el);
       el.textContent = String(nextVal);
     }
   });
@@ -1549,6 +1550,8 @@ function applySettings(settings) {
   const emailEl = document.querySelector('[data-email]');
   const locEl = document.querySelector('[data-location]');
   const linkedinLink = document.getElementById('linkedin-link');
+  const footerLinkedinItem = document.querySelector('[data-linkedin-footer-item]');
+  const footerLinkedin = document.querySelector('[data-linkedin-footer]');
 
   if (emailEl && settings.email) {
     emailEl.textContent = settings.email;
@@ -1557,14 +1560,22 @@ function applySettings(settings) {
   if (locEl && settings.location) {
     locEl.textContent = settings.location;
   }
-  if (linkedinLink && safeUrl(settings.linkedin)) {
-    linkedinLink.href = safeUrl(settings.linkedin);
-    linkedinLink.hidden = false;
+
+  // Never let an empty API value hide or wipe out a configured default LinkedIn URL.
+  const defaultLinkedin = safeUrl(portfolioData.profile.linkedin);
+  const linkedinUrl = safeUrl(settings.linkedin) || defaultLinkedin;
+  if (linkedinUrl) {
+    if (linkedinLink) {
+      linkedinLink.href = linkedinUrl;
+      linkedinLink.hidden = false;
+    }
+    if (footerLinkedin) footerLinkedin.href = linkedinUrl;
+    if (footerLinkedinItem) footerLinkedinItem.hidden = false;
+  } else {
+    if (linkedinLink) linkedinLink.hidden = true;
+    if (footerLinkedinItem) footerLinkedinItem.hidden = true;
   }
-  const footerLinkedin = document.querySelector('[data-linkedin-footer]');
-  if (footerLinkedin && safeUrl(settings.linkedin)) {
-    footerLinkedin.href = safeUrl(settings.linkedin);
-  }
+
   document.querySelectorAll('.availability-label').forEach((el) => {
     el.textContent = settings.availability_status || settings.availability || portfolioData.profile.availability;
   });
